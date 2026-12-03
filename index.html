@@ -2577,7 +2577,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
  * ES5. Lo inyecta el builder delante del script del portal, con formulario-offline.cjs ya cargado. */
 (function () {
   var FORM_SPECS = {"fotovoltaica":{"tipo":"fotovoltaica","version":2,"nota":"Fuente única de campos y fotos del formulario FV (Formularios-Visita-Tecnica-v2.md §0+§2). El portal la recibe en la respuesta de la acción 'abrir': NO duplicar en el frontend.","campos":[{"clave":"instalador_nombre","seccion":"visita","etiqueta":"Instalador — nombre y apellidos","tipo":"texto","obligatorio":true,"guia":{"paso":"inicio","orden":10}},{"clave":"instalador_empresa","seccion":"visita","etiqueta":"Empresa instaladora","tipo":"texto","obligatorio":true,"guia":{"paso":"inicio","orden":20}},{"clave":"suministro","seccion":"A","etiqueta":"Suministro eléctrico","tipo":"opciones","opciones":["monofasico","trifasico","sin_suministro"],"obligatorio":true,"foto":"cuadro_electrico","ayuda":"Elige «sin suministro» si la vivienda no tiene acometida (instalación aislada).","guia":{"paso":"cuadro","orden":10}},{"clave":"acometida_seccion_mm2","seccion":"A","etiqueta":"Acometida: sección (mm²)","tipo":"numero","condicion":{"campo":"suministro","valor_distinto":"sin_suministro"},"guia":{"paso":"cuadro","orden":20}},{"clave":"acometida_intensidad_a","seccion":"A","etiqueta":"Acometida: intensidad (A)","tipo":"numero","condicion":{"campo":"suministro","valor_distinto":"sin_suministro"},"guia":{"paso":"cuadro","orden":30}},{"clave":"potencia_contratada_kw","seccion":"A","etiqueta":"Potencia contratada (kW)","tipo":"numero","condicion":{"campo":"suministro","valor_distinto":"sin_suministro"},"guia":{"paso":"cuadro","orden":40}},{"clave":"inversor_ubicacion","seccion":"A","etiqueta":"Ubicación del inversor","tipo":"texto","obligatorio":true,"foto":"ubicacion_inversor","guia":{"paso":"cuadro","orden":80}},{"clave":"cuadro_espacio_protecciones","seccion":"A","etiqueta":"¿Espacio libre en el cuadro para protecciones?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cuadro","orden":60}},{"clave":"cc_tirada_m","seccion":"A","etiqueta":"Tirada de cable CC (m)","ayuda":"Metros de recorrido, solo la ida: no sumes el retorno ni cuentes los dos conductores.","tipo":"numero","obligatorio":true,"guia":{"paso":"cuadro","orden":100}},{"clave":"cc_tramo_pv_reg_m","seccion":"A","etiqueta":"Tramo paneles → regulador (m)","ayuda":"Solo en instalación aislada. Metros de recorrido, solo la ida. Es el más largo; con más de unos 25 m es el que manda en la sección.","tipo":"numero","guia":{"paso":"cuadro","orden":110}},{"clave":"cc_tramo_reg_bat_m","seccion":"A","etiqueta":"Tramo regulador → baterías (m)","ayuda":"Solo en instalación aislada. Metros de recorrido, solo la ida. Aunque sea corto, suele ser el que fija la sección del cable: lleva toda la corriente a la tensión de las baterías.","tipo":"numero","guia":{"paso":"cuadro","orden":120}},{"clave":"cc_tramo_bat_inv_m","seccion":"A","etiqueta":"Tramo baterías → inversor (m)","ayuda":"Solo en instalación aislada. Metros de recorrido, solo la ida.","tipo":"numero","guia":{"paso":"cuadro","orden":130}},{"clave":"cables_ac_m","seccion":"A","etiqueta":"Longitud total cables AC (m)","tipo":"numero","obligatorio":true,"guia":{"paso":"cuadro","orden":140}},{"clave":"toma_tierra","seccion":"A","etiqueta":"¿Toma de tierra existente y en buen estado?","tipo":"opciones","opciones":["si","no","no_verificable"],"obligatorio":true,"guia":{"paso":"cuadro","orden":50}},{"clave":"cobertura_wifi","seccion":"A","etiqueta":"¿Cobertura WiFi/datos en ubicación del inversor?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cuadro","orden":90}},{"clave":"cobertura_wifi_solucion","seccion":"A","etiqueta":"Solución propuesta (PLC/repetidor)","tipo":"texto","obligatorio":false,"condicion":{"campo":"cobertura_wifi","valor":"no"}},{"clave":"azimut_sector","seccion":"B","etiqueta":"Orientación del faldón","ayuda":"Hacia dónde mira la cubierta donde irán los paneles.","tipo":"opciones","opciones":["sur","sureste","suroeste","este","oeste","noreste","noroeste","norte"],"obligatorio":true,"guia":{"paso":"cubierta","orden":20}},{"clave":"inclinacion_grados","seccion":"B","etiqueta":"Inclinación (°)","tipo":"numero","obligatorio":true,"guia":{"paso":"cubierta","orden":30}},{"clave":"capacidad_max_paneles","seccion":"B","etiqueta":"Capacidad máxima de paneles","tipo":"numero","obligatorio":true,"guia":{"paso":"cubierta","orden":40}},{"clave":"sombras","seccion":"B","etiqueta":"¿Sombras que perjudican el proyecto?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cubierta","orden":50}},{"clave":"sombras_origen","seccion":"B","etiqueta":"Origen de la sombra","tipo":"opciones","opciones":["chimenea","antena","edificio","arbol"],"obligatorio":false,"condicion":{"campo":"sombras","valor":"si"}},{"clave":"sombras_horas","seccion":"B","etiqueta":"Horas del día afectadas","tipo":"texto","obligatorio":false,"condicion":{"campo":"sombras","valor":"si"}},{"clave":"estructura_tipo","seccion":"B","etiqueta":"Tipo de estructura a instalar","tipo":"opciones","opciones":["coplanar","inclinada","lastre"],"obligatorio":true,"guia":{"paso":"cubierta","orden":60}},{"clave":"material_cubierta","seccion":"B","etiqueta":"Material de la cubierta","tipo":"opciones","opciones":["teja","pizarra","chapa","madera","hormigon","uralita_fibrocemento","otros"],"obligatorio":true,"foto":"material_estado_cubierta","guia":{"paso":"cubierta","orden":70}},{"clave":"cubierta_estado","seccion":"B","etiqueta":"Estado general de la cubierta","tipo":"opciones","opciones":["bueno","regular","malo"],"obligatorio":true,"guia":{"paso":"cubierta","orden":80}},{"clave":"obstaculos","seccion":"B","etiqueta":"¿Obstáculos en cubierta?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cubierta","orden":90}},{"clave":"acceso_cubierta_como","seccion":"C","etiqueta":"¿Es accesible la cubierta? ¿Por dónde?","tipo":"texto","obligatorio":true,"guia":{"paso":"cubierta","orden":100}},{"clave":"medios_elevacion","seccion":"C","etiqueta":"¿Medios de elevación disponibles?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cubierta","orden":110}},{"clave":"plataforma_necesaria","seccion":"C","etiqueta":"¿Necesidad de plataforma elevadora?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cubierta","orden":120}},{"clave":"anclaje_linea_vida","seccion":"C","etiqueta":"¿Puntos de anclaje o línea de vida existentes?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cubierta","orden":130}},{"clave":"pat_estructura","seccion":"C","etiqueta":"¿Hace falta una toma de tierra nueva para la estructura (pica y cable)?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cubierta","orden":140}},{"clave":"fv_consumo_tipo","seccion":"C","etiqueta":"Consumo eléctrico del cliente: ¿lo tienes en euros o en kWh?","tipo":"opciones","opciones":["euros","kwh"],"obligatorio":false,"_nota":"Precarga del asistente FV red (26-oct-2026, docs/dictamen-fv-medicion-precarga-simulador-2026-10-26.md §4.2). NO obligatorio: la virtual se envía sin nada obligatorio (regla del 20-sep). Lo lee precargaFvRedDesdeMedicion; la versión post-medición no lo aplica.","guia":{"paso":"cubierta","orden":144}},{"clave":"fv_consumo_valor","seccion":"C","etiqueta":"Consumo eléctrico de un mes","tipo":"numero","min":30,"max":4000,"obligatorio":false,"condicion":{"campo":"fv_consumo_tipo","valor_distinto":""},"ayuda":"Media de un mes, antes de la obra. Si la factura es bimestral, divide entre dos. Lo normal es de 30 a 800 € o de 50 a 4.000 kWh.","_nota":"Rango por unidad (euros 30-800, kWh 50-4.000) aplicado en la precarga: fuera de él no se carga y sale en «no aplicado».","guia":{"paso":"cubierta","orden":145}},{"clave":"fv_bateria","seccion":"C","etiqueta":"¿El cliente quiere batería?","tipo":"opciones","opciones":["con","sin","no_sabe"],"obligatorio":false,"ayuda":"La batería guarda la energía que sobra de día para usarla por la noche. Sin batería no hay respaldo ante apagones (backup).","_nota":"Precarga del asistente FV red (26-oct-2026, docs/dictamen-fv-medicion-precarga-simulador-2026-10-26.md §4.2). NO obligatorio: la virtual se envía sin nada obligatorio (regla del 20-sep). Lo lee precargaFvRedDesdeMedicion; la versión post-medición no lo aplica.","guia":{"paso":"cubierta","orden":146}},{"clave":"backup","seccion":"C","etiqueta":"¿El cliente quiere sistema de respaldo ante apagones (backup)?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"cubierta","orden":150}},{"clave":"fv_calefaccion_actual","seccion":"C","etiqueta":"¿Con qué se calienta hoy la vivienda?","tipo":"opciones","opciones":["aerotermia","bomba_aire","electrica","caldera_gas","caldera_gasoil","biomasa","otro","ninguna","no_sabe"],"obligatorio":false,"ayuda":"Opcional. Con estos datos la oficina mira si el cliente puede desgravar más en la renta por las placas.","_nota":"Formularios §19 (31-oct-2026): estima si la FV rebaja la EPNR >= 30 % (DA 50ª 40/60 %) en la propuesta FV de red. NO obligatorio (regla del 20-sep). No viaja al motor FV: lo lee el estimador de la propuesta.","guia":{"paso":"cubierta","orden":152}},{"clave":"fv_acs_actual","seccion":"C","etiqueta":"¿Con qué se calienta hoy el agua?","tipo":"opciones","opciones":["aerotermia","aerotermo","termo_electrico","gas","gasoil","solar","otro","ninguno","no_sabe"],"obligatorio":false,"_nota":"Formularios §19 (31-oct-2026): estima si la FV rebaja la EPNR >= 30 % (DA 50ª 40/60 %) en la propuesta FV de red. NO obligatorio (regla del 20-sep). No viaja al motor FV: lo lee el estimador de la propuesta.","guia":{"paso":"cubierta","orden":153}},{"clave":"fv_aire_actual","seccion":"C","etiqueta":"¿La vivienda tiene aire acondicionado?","tipo":"opciones","opciones":["conductos","splits","no"],"obligatorio":false,"ayuda":"Si tiene conductos y también splits, marca conductos.","_nota":"Formularios §19 (31-oct-2026): estima si la FV rebaja la EPNR >= 30 % (DA 50ª 40/60 %) en la propuesta FV de red. NO obligatorio (regla del 20-sep). No viaja al motor FV: lo lee el estimador de la propuesta.","guia":{"paso":"cubierta","orden":154}},{"clave":"fv_aire_splits","seccion":"C","etiqueta":"¿Cuántos splits hay?","tipo":"numero","min":1,"max":8,"obligatorio":false,"condicion":{"campo":"fv_aire_actual","valor":"splits"},"ayuda":"Cuenta los aparatos de dentro de casa, de 1 a 8.","_nota":"Con la superficie del Catastro da la cobertura (unos 20 m² por split, CERT_M5_TIPOS); el certificado exige >= 60 % para contar el aire.","guia":{"paso":"cubierta","orden":155}},{"clave":"fv_aire_antiguedad","seccion":"C","etiqueta":"¿Qué antigüedad tiene el aire acondicionado?","tipo":"opciones","opciones":["menos_10","mas_10","no_sabe"],"obligatorio":false,"condicion":{"campo":"fv_aire_actual","valor":"conductos","o":{"campo":"fv_aire_actual","valor":"splits"}},"ayuda":"Si el cliente no se acuerda, mira la etiqueta del aparato de fuera.","_nota":"Decide el rendimiento del aire en el certificado (aa_antiguo 2,2 frente a bomba_a3 3,5). «No se sabe» cuenta como antiguo.","guia":{"paso":"cubierta","orden":156}},{"clave":"cee_inicial_final","seccion":"C","etiqueta":"¿El cliente quiere los certificados energéticos inicial y final?","tipo":"opciones","opciones":["si","no"],"obligatorio":false,"ayuda":"Sin certificados se aplica la deducción normal de la fotovoltaica en la renta; con ellos puede desgravar más si la vivienda ya se calienta o enfría con electricidad. El inicial tiene que hacerse antes de empezar la instalación.","guia":{"paso":"cubierta","orden":160}},{"clave":"superficie_vivienda_m2","seccion":"C","etiqueta":"Superficie de la vivienda (m²)","tipo":"numero","obligatorio":false,"condicion":{"campo":"cee_inicial_final","valor":"si"},"ayuda":"Sirve para elegir la tarifa del certificado: hasta 150 m² o más de 150 m²."},{"clave":"viabilidad","seccion":"cierre","etiqueta":"Viabilidad de la instalación","tipo":"opciones","opciones":["verde","ambar","rojo"],"obligatorio":true,"guia":{"paso":"cierre","orden":10}},{"clave":"viabilidad_motivo","seccion":"cierre","etiqueta":"Motivo y trabajos adicionales necesarios","tipo":"texto","obligatorio":false,"condicion":{"campo":"viabilidad","valor_distinto":"verde"},"guia":{"paso":"cierre","orden":20}},{"clave":"observaciones","seccion":"cierre","etiqueta":"Observaciones","tipo":"texto","obligatorio":false,"guia":{"paso":"cierre","orden":30}}],"fotos":[{"slot":"cuadro_electrico","etiqueta":"Cuadro eléctrico + acometida","obligatoria":true,"guia":{"paso":"cuadro","orden":15}},{"slot":"ubicacion_inversor","etiqueta":"Ubicación prevista del inversor","obligatoria":true,"guia":{"paso":"cuadro","orden":85}},{"slot":"tejado_general","etiqueta":"Tejado: vista general y orientación","obligatoria":true,"guia":{"paso":"cubierta","orden":15}},{"slot":"material_estado_cubierta","etiqueta":"Material y estado de la cubierta","obligatoria":true,"guia":{"paso":"cubierta","orden":75}},{"slot":"fachada","etiqueta":"Fachada de la vivienda (PRL)","obligatoria":true,"guia":{"paso":"exterior","orden":10}},{"slot":"trazado_cableado","etiqueta":"Trazado previsto del cableado","obligatoria":true,"guia":{"paso":"cuadro","orden":150}},{"slot":"sombras","etiqueta":"Sombras","obligatoria":false,"condicion":{"campo":"sombras","valor":"si"},"guia":{"paso":"cubierta","orden":55}},{"slot":"acceso_cubierta","etiqueta":"Acceso a la cubierta","obligatoria":false,"nota":"Recomendada si la cubierta es accesible; nunca bloquea el envío (el campo es texto libre)","guia":{"paso":"cubierta","orden":105}}],"reglas":[{"id":"amianto","si":{"campo":"material_cubierta","valor":"uralita_fibrocemento"},"exige":{"campo":"viabilidad","valor":"rojo"},"mensaje":"Cubierta de uralita/fibrocemento: instalación no viable sin retirada previa del amianto por gestor autorizado. La viabilidad debe marcarse en rojo."}],"guia":{"pasos":[{"id":"inicio","orden":0,"titulo":"Quién rellena","icono":"👤"},{"id":"exterior","orden":10,"titulo":"Fuera: fachada","icono":"🏠"},{"id":"cuadro","orden":20,"titulo":"El cuadro y el inversor","icono":"⚡"},{"id":"cubierta","orden":40,"titulo":"La cubierta","icono":"🧱"},{"id":"cierre","orden":90,"titulo":"Cierre","icono":"✅"}]}},"aerotermia":{"tipo":"aerotermia","version":2,"nota":"Fuente única de campos y fotos del formulario AEROTERMIA (Formularios-Visita-Tecnica-v2.md §0+§1+§4). Claves con prefijo aero_; los campos comunes (visita/cierre) comparten clave con la spec FV para que 'combinada' fusione sin colisiones. tipo 'tabla' = filas repetibles validadas por columnas.","campos":[{"clave":"instalador_nombre","seccion":"visita","etiqueta":"Instalador — nombre y apellidos","tipo":"texto","obligatorio":true,"guia":{"paso":"inicio","orden":10}},{"clave":"instalador_empresa","seccion":"visita","etiqueta":"Empresa instaladora","tipo":"texto","obligatorio":true,"guia":{"paso":"inicio","orden":20}},{"clave":"aero_tipo_vivienda","seccion":"A","etiqueta":"Tipo de vivienda","tipo":"opciones","opciones":["pareada","adosada","aislada","piso","apartamento","estudio","duplex","bajo_con_jardin","otros"],"obligatorio":true,"guia":{"paso":"exterior","orden":10}},{"clave":"aero_posicion_piso","seccion":"A","etiqueta":"¿En qué planta está la vivienda?","ayuda":"Si debajo no hay otra vivienda, es la baja. Si encima solo hay tejado o azotea, es la última.","tipo":"opciones","opciones":["baja","intermedia","ultima"],"obligatorio":false,"condicion":{"campo":"aero_tipo_vivienda","valor":"piso","o":{"campo":"aero_tipo_vivienda","valor":"apartamento","o":{"campo":"aero_tipo_vivienda","valor":"estudio","o":{"campo":"aero_tipo_vivienda","valor":"duplex"}}}},"_nota":"Formularios §16.2 y §21.1 (F3-C2, 9-nov-2026). Exigido solo en un piso, apartamento, estudio o dúplex (`obligatorio:false` + `condicion`). Sin valor por defecto (§9). Consumidor: entrada `posicionPiso` del motor de aerotermia (carga EN 12831 en sombra, `05b-carga-en12831.js`), por el prellenado de la virtual (§7.5 bis).","guia":{"paso":"exterior","orden":12}},{"clave":"aero_encima","seccion":"A","etiqueta":"¿Qué hay encima de la planta más alta?","ayuda":"Mira el techo de las habitaciones de la planta más alta. Si es plano y encima queda un desván o un hueco, aunque no se pueda entrar, elige “con desván”. Si es inclinado y sigue la forma del tejado, elige “sin desván”. Si hay habitaciones de los dos tipos, elige el que tengan más habitaciones con calefacción.","tipo":"opciones","opciones":["vivienda","tejado","tejado_sin_desvan","azotea","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_tipo_vivienda","valor":"aislada","o":{"campo":"aero_tipo_vivienda","valor":"pareada","o":{"campo":"aero_tipo_vivienda","valor":"adosada","o":{"campo":"aero_tipo_vivienda","valor":"otros","o":{"campo":"aero_posicion_piso","valor":"ultima"}}}}},"_nota":"Formularios §21.1 (F3-C2, 9-nov-2026). Exigido en la unifamiliar (aislada, pareada, adosada, otros) o en el piso de la última planta. Sin valor por defecto (§9): `no_sabe` es respuesta válida y el motor la lee como el supuesto prudente. Consumidor: entrada `encima` del motor de aerotermia (`05b-carga-en12831.js`). Ajuste del 9-nov-2026 (§21.1): la opción `vivienda` solo se ofrece con `aero_tipo_vivienda` = `otros`; en la unifamiliar y en el piso de última planta el portal la oculta y la borra, y la app no la manda al motor. D-23-U3 (12-nov-2026, dictamen docs/dictamen-tejado-sin-desvan-2026-11-12.md, Formularios §21.1): quinto valor `tejado_sin_desvan` (última planta abuhardillada, techo inclinado sin desván); `tejado` sigue siendo tejado con desván o hueco y no hay migración de mediciones. Viaja al motor como `encima`, tal cual. Rótulos y ayuda de la sexta pasada de redactor-email-otia.","guia":{"paso":"exterior","orden":14}},{"clave":"aero_cubierta_aislada","seccion":"A","etiqueta":"¿El tejado o la azotea tiene aislante?","ayuda":"El aislante es una capa de lana, espuma o placas que guarda el calor. Cambiar las tejas o impermeabilizar la azotea no es aislar. Elige “Sí” solo si has visto el aislante o te enseñan la factura o el proyecto donde figura, y haz la foto. Si no se puede ver y no hay papel, elige “No se sabe”.","ayuda_virtual":"Si el cliente dice que sí, elige “Sí” aunque no tenga factura ni proyecto: se confirmará en la visita. “No se sabe”, solo si el cliente no lo sabe.","ayuda_plegada":{"titulo":"¿Dónde lo miro?","texto":"Con desván: en el desván o por la trampilla, sobre el techo de la última planta. Con azotea: si tiene grava o losas sueltas, aparta la grava o levanta una losa. Debajo se ven las placas de aislante y se puede medir su grosor. Si la última planta tiene falso techo de placas desmontables, levanta una y mira si hay manta encima. Con baldosa pegada o techo continuo no se puede ver: vale la factura o el proyecto. Con el techo inclinado sin desván, el techo tapa el aislante. Se puede ver por un registro o en el lateral del hueco de una ventana de tejado. Si no, vale la factura o el proyecto donde figure."},"tipo":"opciones","opciones":["si","no","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_encima","valor":"tejado","o":{"campo":"aero_encima","valor":"tejado_sin_desvan","o":{"campo":"aero_encima","valor":"azotea","o":{"campo":"aero_encima","valor":"no_sabe"}}}},"_nota":"Formularios §21.7 (F3-C1c-3, dictamen docs/dictamen-F3-C1c-3-cubierta-aislada-2026-11-09.md, 9-nov-2026). Sustituye a `aero_reforma_cubierta` de §16.3. Exigido cuando `aero_encima` es `tejado`, `tejado_sin_desvan` (D-23-U3, 12-nov-2026), `azotea` o `no_sabe` (`obligatorio:false` + `condicion`); la lista de valores va como cadena de `o`, que entienden las tres gemelas (`condOk`, `condicionCumplida`, `aplicaCondicion`). Sin valor por defecto (§9): `no_sabe` es respuesta válida. `ayuda` es la de siempre (la parte común y, detrás, la de la presencial); `ayuda_virtual` es opcional y, en una medición virtual, el portal la pone en lugar de la parte de la presencial (la parte común sale en los dos canales). `ayuda_plegada` es el plegado que va debajo de la ayuda. Consumidor: entrada `cubiertaAislada` del motor de aerotermia.","guia":{"paso":"exterior","orden":15}},{"clave":"aero_cubierta_aislante_donde","seccion":"A","etiqueta":"¿Dónde está el aislante?","ayuda":"Sobre el techo: tendido en el suelo del desván, encima de las habitaciones de la última planta. Bajo las tejas: pegado o proyectado por dentro del tejado inclinado, entre las vigas. Si no se sabe con seguridad, elige “No se sabe”. Si hay aislante en los dos sitios, elige “Sobre el techo”.","tipo":"opciones","opciones":["sobre_forjado","bajo_teja","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_cubierta_aislada","valor":"si","y":{"campo":"aero_encima","valor":"tejado"}},"_nota":"Formularios §21.7 (D-CUB-1 = A, 11-nov-2026; implementada con ENV-5, dictamen docs/dictamen-env5-visita-ficha-envolvente-2026-11-12.md). Exigida con `aero_cubierta_aislada` = `si` y `aero_encima` = `tejado` (`obligatorio:false` + `condicion` con `y`); con azotea, con `tejado_sin_desvan` o con `no_sabe` no se pregunta. Sin valor por defecto (§9). Consumidor: entrada `cubiertaAislanteDonde` del motor de aerotermia, por el resolutor de la ficha de envolvente. Candados CUB-6b y ENV5-L.","guia":{"paso":"exterior","orden":15}},{"clave":"aero_cubierta_aislante_cm","seccion":"A","etiqueta":"¿Qué grosor tiene el aislante?","ayuda":"Medido o el que pone la factura. Si viene en milímetros, 60 mm son 6 cm. Si no se sabe, déjalo vacío. Con desván, si hay varias capas tendidas sobre el techo, cuéntalas todas, también la que ya tuviera la casa. Lo que esté bajo las tejas no se suma. Con el techo inclinado sin desván, apunta el grosor del aislante de ese techo. Aquí sí cuenta aunque esté bajo las tejas, pero sin el grosor no se puede contar.","tipo":"numero","min":1,"max":30,"obligatorio":false,"opcional":true,"condicion":{"campo":"aero_cubierta_aislada","valor":"si"},"_nota":"Formularios §21.7 (F3-C1c-3, 9-nov-2026). En centímetros, de 1 a 30. `opcional`: se muestra con `aero_cubierta_aislada` = `si` y nunca se exige. Consumidor: entrada `cubiertaAislanteCm` del motor de aerotermia (cuenta en la azotea y, desde D-23-U3, con el techo inclinado sin desván). Sigue opcional con el techo inclinado (D-BUH-U2 del usuario, 12-nov-2026).","guia":{"paso":"exterior","orden":15}},{"clave":"aero_suelo_debajo","seccion":"A","etiqueta":"¿Qué hay debajo de la planta más baja?","ayuda":"Lo que hay justo debajo de la planta más baja. Una sola respuesta para toda la vivienda. Si no se sabe, «No se sabe»: se calcula con el caso prudente y el presupuesto lo dice.","tipo":"opciones","opciones":["terreno","forjado_sanitario","local_no_calefactado","exterior","calefactado","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_tipo_vivienda","valor":"aislada","o":{"campo":"aero_tipo_vivienda","valor":"pareada","o":{"campo":"aero_tipo_vivienda","valor":"adosada","o":{"campo":"aero_tipo_vivienda","valor":"bajo_con_jardin","o":{"campo":"aero_tipo_vivienda","valor":"otros","o":{"campo":"aero_posicion_piso","valor":"baja"}}}}}},"_nota":"R7-U1b (Formularios §12, dictamen R7-U1 2026-10-12) y §21.1 (F3-C2, 9-nov-2026). Desde el ajuste del 9-nov (§21.1, criterio de ingeniero-aerotermia) ya no la dispara el suelo radiante: exigido en la unifamiliar (aislada, pareada, adosada, bajo con jardín, otros) o en el piso de la planta baja. En un piso intermedio o de última planta hay vivienda debajo y el motor lo trata como calefactado. `obligatorio:false` + `condicion` = exigido cuando la condición se cumple (convención de la spec). Operador `o` (alternativa), entendido por las tres gemelas: `condOk` del portal, `condicionCumplida` de Portal Decidir y `aplicaCondicion` del Agente de Medición. Sin valor por defecto (§9): `no_sabe` es respuesta válida y el motor la lee como el supuesto prudente. Consumidor: entrada `sueloDebajo` del motor de aerotermia, por el prellenado de la virtual (§7.5 bis).","guia":{"paso":"exterior","orden":16}},{"clave":"aero_m2_climatizar","seccion":"A","etiqueta":"m² útiles a climatizar/calefactar","tipo":"numero","obligatorio":true,"guia":{"paso":"estancias","orden":10}},{"clave":"aero_plantas","seccion":"A","etiqueta":"Plantas y m² por planta","tipo":"tabla","obligatorio":true,"min":1,"columnas":[{"clave":"planta","etiqueta":"Nº planta","tipo":"numero","obligatorio":true},{"clave":"m2","etiqueta":"m² de la planta","tipo":"numero","obligatorio":true}],"nota":"El nº de planta se autonumera en el portal","guia":{"paso":"estancias","orden":20}},{"clave":"aero_anio_construccion","seccion":"A","etiqueta":"Año de construcción","tipo":"numero","obligatorio":true,"guia":{"paso":"exterior","orden":20}},{"clave":"aero_construccion","seccion":"A","etiqueta":"¿De qué está hecha la casa?","ayuda":"Mira la pared por fuera o en el grosor del hueco de una ventana. Si es de ladrillo, bloque, piedra u hormigón, elige la primera opción, aunque por dentro tenga placas de pladur. Si la casa es de madera o de paneles tipo sándwich, elige “Madera o paneles ligeros”. Una casa prefabricada de hormigón va en la primera. Si no se sabe con seguridad, elige “No se sabe”. Sirve para calcular el aire acondicionado.","ayuda_virtual":"Pregunta al cliente de qué está hecha la casa. Si es de madera o de paneles, lo sabrá. Si no lo sabe, elige “No se sabe”. Lo que diga queda apuntado y se comprueba en la visita.","tipo":"opciones","opciones":["fabrica","ligera","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_tipo_vivienda","valor":"aislada","o":{"campo":"aero_tipo_vivienda","valor":"pareada","o":{"campo":"aero_tipo_vivienda","valor":"adosada","o":{"campo":"aero_tipo_vivienda","valor":"otros"}}}},"_nota":"Formularios §21.9 (13-nov-2026, D-F4Ubis-U1 y D-PF4-U2; dictamen docs/dictamen-F4-U7a-bis-inercia-frio-2026-11-13.md, propuesta docs/propuesta-formularios-fase4-2026-11-13.md). Exigida solo en la unifamiliar (aislada, pareada, adosada, otros), `obligatorio:false` + `condicion` como `aero_encima`; en los pisos no se pregunta y se calcula como fábrica. Sin valor por defecto (§9): `no_sabe` es respuesta válida. Sin evidencia. `ayuda` es común a los dos canales; en la virtual el portal añade `ayuda_virtual` detrás. Consumidor futuro: entrada `construccion` del motor de aerotermia (solo el frío), tal cual; hoy nadie la lee.","guia":{"paso":"exterior","orden":21}},{"clave":"aero_reformada","seccion":"A","etiqueta":"Desde que se construyó, ¿se han cambiado las ventanas o se ha aislado la casa?","ayuda":"También cuenta aislar las paredes, el tejado o el suelo. Pintar la fachada, cambiar las tejas o reformar la cocina o el baño no cuenta.","tipo":"opciones","opciones":["si","no","no_sabe"],"obligatorio":true,"_nota":"Formularios §16.2 (fila 22), implementada con ENV-5 (dictamen docs/dictamen-env5-visita-ficha-envolvente-2026-11-12.md, D-ENV5-1 y D-ENV5-2). Obligatoria en los dos canales: un formulario anterior no la trae y, en la presencial, el envío da 422 y queda como borrador. Con `si` se abre el bloque «🔨 Se ha reformado». Con `no`, las ventanas y la fachada de esa medición quedan «no reformadas» (concretas, sin crédito). Consumidor: el resolutor de la ficha de envolvente (`scripts/medicion/ficha-envolvente.cjs`).","guia":{"paso":"exterior","orden":22}},{"clave":"aero_reforma_ventanas","seccion":"A","etiqueta":"¿Se cambiaron las ventanas?","ayuda":"Cuenta también las balconeras. Si quedan pocas sin cambiar, elige \"La mayoría\".","tipo":"opciones","opciones":["todas","la_mayoria","algunas","no","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_reformada","valor":"si"},"_nota":"Formularios §16.3 (fila 23), ENV-5. Exigida con `aero_reformada` = `si`. Vocabulario del motor (`EN12831_REFORMA_VENTANAS`) sin el `si` de la llamada; `no_sabe` desde la novena pasada (12-nov-2026). `algunas` quita el crédito a la carpintería vista. Candado ENV5-L.","guia":{"paso":"exterior","orden":23}},{"clave":"aero_reforma_fachada","seccion":"A","etiqueta":"¿Se aisló la fachada? ¿Dónde?","ayuda":"Por fuera: se pusieron placas de aislante sobre la fachada y la fachada cambió de aspecto. Por dentro: se levantó dentro de la casa un tabique nuevo por delante de las paredes de fuera, normalmente de pladur con aislante. En la cámara: se hicieron agujeros pequeños en la pared para rellenar con aislante el hueco que queda dentro de ella, y después se taparon. \"Sí, no se sabe dónde\": la fachada se aisló, pero no se sabe por dónde. \"No se sabe\": no se sabe si se aisló.","ayuda_virtual":"Pregunta al cliente si la fachada cambió de aspecto, si se levantó un tabique nuevo por dentro o si se hicieron agujeros en la pared para rellenarla. Lo que diga queda apuntado y se comprueba en la visita.","tipo":"opciones","opciones":["no","por_fuera","por_dentro","inyectado","si_no_sabe_como","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_reformada","valor":"si"},"_nota":"Formularios §16.3 (fila 24), ENV-5. Exigida con `aero_reformada` = `si`. Vocabulario del motor (`EN12831_REFORMA_FACHADA`); `inyectado` se rotula «En la cámara». La forma queda declarada: en la presencial lo que acredita es el grosor de `aero_fachada_aislante_cm` con su foto. `ayuda` es la parte común (la presencial no añade nada); en la virtual el portal añade `ayuda_virtual` detrás. Candado ENV5-L.","guia":{"paso":"exterior","orden":24}},{"clave":"aero_fachada_aislante_cm","seccion":"A","etiqueta":"¿Qué grosor tiene el aislante de la fachada?","ayuda":"En centímetros, medido o tal como figura en la factura (80 mm son 8 cm). Si no se sabe, déjalo vacío: para elegir la máquina se contará el aislante mínimo si va por fuera, y ninguno si va por dentro o en la cámara de aire. Si va por fuera, se ve en el lateral del hueco de una ventana: mide el grosor de la placa, sin el revoco. Si va por dentro o inyectado en la cámara, apúntalo solo si lo ves por un registro o viene en la factura. Haz la foto.","ayuda_virtual":"Apúntalo si el cliente lo sabe o lo tiene en la factura. Se comprobará en la visita.","tipo":"numero","min":1,"max":30,"obligatorio":false,"opcional":true,"condicion":{"campo":"aero_reforma_fachada","valor":"por_fuera","o":{"campo":"aero_reforma_fachada","valor":"por_dentro","o":{"campo":"aero_reforma_fachada","valor":"inyectado"}}},"_nota":"Formularios §16.3 (fila 25, nueva el 12-nov-2026), ENV-5, espejo de `aero_cubierta_aislante_cm`. En centímetros, de 1 a 30 (el rango del resolutor y del motor, candado ENV5-L). `opcional` (D-ENV5-3): se muestra con la fachada aislada por fuera, por dentro o en la cámara y nunca se exige. En la presencial acredita con la foto `aero_fachada_aislante`, que se exige si hay grosor; en la virtual queda declarado. `ayuda` es la parte común y, detrás, la de la presencial; `ayuda_virtual` sustituye a la de la presencial. Consumidor: `envolvente.fachada.aislanteCm` del motor, por el resolutor.","guia":{"paso":"exterior","orden":25}},{"clave":"aero_carpinteria","seccion":"A","etiqueta":"Carpintería de las ventanas","ayuda":"El material del marco. Con el vidrio, decide la clase de ventana del certificado energético.","tipo":"opciones","opciones":["hierro","al_simple","madera","al_rpt","pvc"],"obligatorio":true,"guia":{"paso":"exterior","orden":32},"_nota":"ENV-5 (Formularios §16.3, «Las ventanas cambian así»): el portal añade a su ayuda «Si se cambiaron solo algunas, el de la mayoría.» solo con `aero_reforma_ventanas` = `la_mayoria` o `algunas`, porque el motor toma la carpintería vista como la de la mayoría de los huecos."},{"clave":"aero_vidrio","seccion":"A","etiqueta":"Vidrio","ayuda":"Si el cliente no sabe si es bajo emisivo, marca «Doble».","tipo":"opciones","opciones":["simple","doble","doble_be","triple"],"obligatorio":true,"guia":{"paso":"exterior","orden":34}},{"clave":"aero_huecos","seccion":"A","etiqueta":"Ventanas por orientación","ayuda":"Una fila por cada lado de la casa que tenga ventanas. Por la mañana el sol entra por el este, a mediodía por el sur y por la tarde por el oeste. Alimenta la mejora de ventanas del certificado energético. En «Ya nuevas», apunta cuántas ventanas y balconeras de ese lado ya se cambiaron. Si en ese lado no se cambió ninguna, escribe 0. Si no sabes cuántas, deja la casilla vacía. En «¿Persiana?», elige «Sí» si las ventanas de ese lado tienen algo por fuera para tapar el sol: persiana, contraventana, mallorquina o toldo. Las cortinas y los estores de dentro no cuentan. Si unas ventanas de ese lado lo tienen y otras no, elige «Algunas». Sirve para calcular el aire acondicionado.","ayuda_virtual":"Pregunta al cliente cuántas ventanas y balconeras se cambiaron en cada lado de la casa. Si en un lado no se cambió ninguna, escribe 0. Si no lo sabe, deja vacía la casilla de ese lado. Pregunta también si las ventanas de cada lado tienen persiana, contraventana o toldo por fuera. Si no lo sabe, elige «No sabe». Lo que diga queda apuntado y se comprueba en la visita.","tipo":"tabla","obligatorio":true,"min":1,"columnas":[{"clave":"orientacion","etiqueta":"Orientación","tipo":"opciones","opciones":["norte","sur","este","oeste"],"obligatorio":true},{"clave":"ventanas","etiqueta":"Nº ventanas","tipo":"numero","obligatorio":true},{"clave":"balconeras","etiqueta":"Nº balconeras","tipo":"numero"},{"clave":"persiana","etiqueta":"¿Persiana?","tipo":"opciones","opciones":["si","no","algunas","no_sabe"],"obligatorio":true},{"clave":"ya_cambiadas","etiqueta":"Ya nuevas","tipo":"numero","obligatorio":false,"condicion":{"campo":"aero_reforma_ventanas","valores":["la_mayoria","algunas"]}}],"guia":{"paso":"exterior","orden":36},"_nota":"Formularios §8.1 y §16.3 (fila 36), ENV-5b (docs/dictamen-env5b-ventanas-ya-nuevas-2026-11-12.md). Columna ya_cambiadas («Ya nuevas»): entero opcional en los dos canales, SIN valor por defecto (vacía = no se sabe en ese lado; 0 = ninguna, D-ENV5b-6), visible solo con aero_reforma_ventanas en la lista de FICHA_REFORMA_VENTANAS_YA_NUEVAS del resolutor (candado ENV5b-L). La condición es informativa: el servidor no evalúa condiciones de columna ni valida columnas opcionales (Formularios §16.8.3 corregido, candado ENV5b-C). La frase de «Ya nuevas» de ayuda es la de la presencial; en la virtual el portal la cambia por ayuda_virtual. Lector unico: fichaYaNuevasDeFormulario (scripts/medicion/ficha-envolvente.cjs). Columna persiana (Formularios §21.8, 13-nov-2026, D-F4U7-U2 y D-PF4-U1): cualquier cierre exterior que tape el sol; valores si/no/algunas/no_sabe, obligatoria cuando hay fila (en la virtual nunca bloquea). La frase de «¿Persiana?» de ayuda es común a los dos canales; ayuda_virtual añade la pregunta antes del cierre. Las mediciones anteriores no se migran. Consumidor futuro: proteccionSolar del motor (frío), por el resolutor; hoy nadie la lee."},{"clave":"aero_grosor_muro_cm","seccion":"A","etiqueta":"Grosor del muro de fachada (cm)","ayuda":"Con una ventana abierta, mide en el lateral del hueco de la cara de fuera a la de dentro del muro, sin el alféizar. Dice si la fachada tiene cámara para insuflar aislante.","tipo":"numero","min":8,"max":80,"obligatorio":false,"_nota":"Fase 2 del insuflado (26-sep-2026, docs/dictamen-insuflado-fase2-2026-09-26.md). NO obligatorio a propósito: no invalida mediciones anteriores ni la virtual, donde lo mide el cliente con un metro. Lo consume certCamaraDesdeFormulario (app).","guia":{"paso":"exterior","orden":38}},{"clave":"aero_camara_fachada","seccion":"A","etiqueta":"Cámara de la fachada (si se ha visto)","ayuda":"Sólo si se ve por un agujero ya hecho: salida del aire acondicionado, caja de persiana. Si no se ha visto, deja «No se ha visto».","tipo":"opciones","opciones":["no_visto","vacia","con_aislante","sin_camara"],"obligatorio":false,"_nota":"Lo visto manda sobre lo deducido del grosor (certCamaraDesdeFormulario).","guia":{"paso":"exterior","orden":39}},{"clave":"aero_num_ocupantes","seccion":"A","etiqueta":"Nº de ocupantes","tipo":"numero","obligatorio":true,"nota":"Dimensiona la demanda de ACS","guia":{"paso":"estancias","orden":40}},{"clave":"aero_altura_libre_m","seccion":"B","etiqueta":"Altura libre de techos (m)","ayuda":"La de la mayoría de las estancias. Con techos altos hay más aire que calentar.","tipo":"numero","obligatorio":false,"guia":{"paso":"estancias","orden":45}},{"clave":"aero_suministro","comun":"suministro","seccion":"A","etiqueta":"Suministro eléctrico","tipo":"opciones","opciones":["monofasico","trifasico"],"obligatorio":true,"foto":"aero_cuadro_electrico","guia":{"paso":"cuadro","orden":10}},{"clave":"aero_potencia_contratada_kw","comun":"potencia_contratada_kw","seccion":"A","etiqueta":"Potencia contratada (kW)","tipo":"numero","obligatorio":true,"guia":{"paso":"cuadro","orden":20}},{"clave":"aero_presion_agua_bar","seccion":"A","etiqueta":"Presión de agua de red (bar)","tipo":"numero","obligatorio":false,"guia":{"paso":"sala_tecnica","orden":180}},{"clave":"aero_obs_vivienda","seccion":"A","etiqueta":"Observaciones vivienda","tipo":"texto","obligatorio":false,"guia":{"paso":"estancias","orden":100}},{"clave":"aero_acs_actual","seccion":"C","etiqueta":"¿Con qué se calienta hoy el agua?","ayuda":"Con termo eléctrico o calentador la factura de hoy no es la de la caldera: cambia el ahorro y lo que hay que retirar.","tipo":"opciones","opciones":["mismo_generador","termo_electrico","calentador_gas","butano","ninguno"],"obligatorio":false,"guia":{"paso":"sala_tecnica","orden":155}},{"clave":"aero_dist_cuadro_m","seccion":"B","etiqueta":"Distancia equipo ↔ cuadro principal (m)","tipo":"numero","obligatorio":true,"guia":{"paso":"cuadro","orden":50}},{"clave":"aero_diferencial_tipo","seccion":"B","etiqueta":"Tipo de diferencial que exige la ficha del equipo","tipo":"opciones","opciones":["desconocido","ac","a","a_si","f","b"],"obligatorio":false,"guia":{"paso":"cuadro","orden":80}},{"clave":"aero_desague_ue","seccion":"B","etiqueta":"¿Dónde puede descargar el agua de condensados?","tipo":"opciones","opciones":["sumidero_terraza","desague_interior","arqueta_terreno","no_hay","desconocido"],"obligatorio":true,"guia":{"paso":"exterior","orden":90}},{"clave":"aero_desague_solucion","seccion":"B","etiqueta":"Solución propuesta para condensados","tipo":"texto","obligatorio":false,"condicion":{"campo":"aero_desague_ue","valor":"no_hay"}},{"clave":"aero_dist_desague_m","seccion":"B","etiqueta":"Distancia del equipo al desagüe (m)","tipo":"numero","obligatorio":false,"guia":{"paso":"exterior","orden":100}},{"clave":"aero_trazado_exterior_ue","seccion":"B","etiqueta":"¿Por dónde va la tubería entre la unidad exterior y la sala técnica?","tipo":"opciones","opciones":["enterrado","superficie_nivel","superficie_bajada","interior_no_calefactado"],"obligatorio":false,"_nota":"NUEVO 2026-09-13, spec `Formularios-Visita-Tecnica-v2.md` §6 (vault). Decide entre proteger el tramo exterior VACIANDO (válvulas antihielo) o protegiendo el FLUIDO (glicol): la válvula sólo cubre un tramo que drena hacia ella, y con la UE por encima (`superficie_bajada`) la bajada se queda llena a la intemperie. La spec lo declara 🔴 y el portal lo EXIGE en pantalla (`data-req`), pero aquí va `obligatorio:false` A PROPÓSITO y de forma TRANSITORIA: esta spec la valida la Edge Function, que es COMPARTIDA con PRE, y PRE sirve todavía el portal anterior —exigirlo aquí rechazaría sus envíos— y las mediciones ya abiertas no lo traen. Se endurece cuando PRE sirva el portal nuevo. El motor lo lee desde el paso 5 de `docs/dictamen-inhibidor-y-antihielo-actualizado-2026-09-13.md`: con `superficie_bajada`, una zona C/D pasa de válvulas a glicol.","guia":{"paso":"exterior","orden":110}},{"clave":"aero_uso_vivienda","seccion":"B","etiqueta":"Uso de la vivienda","tipo":"opciones","opciones":["permanente","segunda_residencia"],"obligatorio":false,"_nota":"NUEVO 2026-09-13, spec §6. Dice si proteger VACIANDO es aceptable: en una vivienda habitada un vaciado es un incidente que alguien ve el mismo día; en una segunda residencia el circuito se queda vacío hasta que alguien vuelve. `obligatorio:false` transitorio por la misma razón que `aero_trazado_exterior_ue` (Edge Function compartida con PRE); el portal lo exige en pantalla.","guia":{"paso":"estancias","orden":50}},{"clave":"aero_potencia_termica_kw","seccion":"C","etiqueta":"Potencia térmica que estimas necesaria (kW)","tipo":"numero","obligatorio":false,"guia":{"paso":"sala_tecnica","orden":210}},{"clave":"aero_tipo_equipo","seccion":"C","etiqueta":"Tipo de equipo","tipo":"opciones","opciones":["monobloc","bibloc","indiferente"],"obligatorio":false,"guia":{"paso":"sala_tecnica","orden":200}},{"clave":"aero_dist_unidades_vert_m","seccion":"C","etiqueta":"Recorrido del tubo entre unidades: vertical (m)","tipo":"numero","obligatorio":true,"guia":{"paso":"sala_tecnica","orden":140}},{"clave":"aero_dist_unidades_horiz_m","seccion":"C","etiqueta":"Recorrido del tubo entre unidades: horizontal (m)","tipo":"numero","obligatorio":true,"guia":{"paso":"sala_tecnica","orden":150}},{"clave":"aero_acs","seccion":"C","etiqueta":"¿ACS con la aerotermia?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"sala_tecnica","orden":160}},{"clave":"aero_acs_modo","seccion":"C","etiqueta":"¿Cómo se hará el agua caliente?","ayuda":"Con la aerotermia (depósito junto a la máquina) o con un aerotermo aparte: una bomba de calor sólo para el agua, con su depósito. El aerotermo encaja donde no cabe el depósito o donde está el termo, pero rinde algo menos y es un segundo aparato.","tipo":"opciones","opciones":["integrado","aerotermo"],"obligatorio":false,"condicion":{"campo":"aero_acs","valor":"si"},"guia":{"paso":"sala_tecnica","orden":161}},{"clave":"aero_aerotermo_hueco","seccion":"C","etiqueta":"Dónde iría el aerotermo y hueco disponible","tipo":"texto","obligatorio":false,"ayuda":"Alto × ancho × fondo en cm, o «donde está el termo».","condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":162}},{"clave":"aero_aerotermo_local","seccion":"C","etiqueta":"¿Dónde va el aerotermo?","tipo":"opciones","opciones":["interior_caldeado","no_caldeado","no_sabe"],"obligatorio":false,"ayuda":"Interior caldeado: un cuarto dentro de la vivienda que en invierno no baja de 7 °C. Galería, lavadero, garaje, trastero o exterior no están caldeados. Si dudas, «No lo sé».","condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"_nota":"Formularios §13.1, dictamen aerotermos-ariston 2026-10-14 §10 (D1). Algunos aerotermos sólo trabajan con bomba de calor por encima de +7 °C de aire. Sin preselección (§9); `no_sabe` y sin respuesta cuentan como no caldeado. Consumidor: `visita.aerotermoLocal` (visita-desde-medicion.cjs); el filtro del motor es otro encargo.","guia":{"paso":"sala_tecnica","orden":169}},{"clave":"aero_aerotermo_local_m3","seccion":"C","etiqueta":"Volumen del local (m³)","tipo":"numero","obligatorio":false,"ayuda":"Largo × ancho × alto. Aspira el aire del propio local: por debajo de unos 20 m³ necesita conductos a la fachada.","condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":163}},{"clave":"aero_aerotermo_ventilado","seccion":"C","etiqueta":"¿El local está ventilado?","tipo":"opciones","opciones":["si","no"],"obligatorio":false,"condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":164}},{"clave":"aero_aerotermo_dist_fachada_m","seccion":"C","etiqueta":"Distancia a la fachada (m)","tipo":"numero","obligatorio":false,"ayuda":"Por si hay que sacar los conductos de aire.","condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":165}},{"clave":"aero_aerotermo_desague_ok","seccion":"C","etiqueta":"¿Hay desagüe a menos de 2 m?","tipo":"opciones","opciones":["si","no"],"obligatorio":false,"ayuda":"El aerotermo evacúa condensados.","condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":166}},{"clave":"aero_aerotermo_linea_reutilizable","seccion":"C","etiqueta":"¿Sirve la línea eléctrica del termo actual?","tipo":"opciones","opciones":["si","no","no_sabe"],"obligatorio":false,"ayuda":"Si la línea del termo que se retira sirve, no se presupuesta una nueva. Si no lo sabes, se decide por lo que haya hoy.","condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":167}},{"clave":"aero_aerotermo_linea_actual","seccion":"C","etiqueta":"Detalle de la línea actual","tipo":"texto","obligatorio":false,"ayuda":"Si la hay: sección o protección. La del termo que se retira suele servir.","condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":168}},{"clave":"aero_recirculacion_acs","seccion":"C","etiqueta":"¿Hay recirculación de ACS?","tipo":"opciones","opciones":["no","existente","nueva"],"obligatorio":false,"condicion":{"campo":"aero_acs","valor":"si"}},{"clave":"aero_resistencia_acs_kw","seccion":"C","etiqueta":"Resistencia de apoyo ya existente en el acumulador actual (kW), si se reutiliza","tipo":"numero","obligatorio":false,"guia":{"paso":"sala_tecnica","orden":170}},{"clave":"aero_ubicacion_interior","seccion":"C","etiqueta":"Ubicación unidad interior","tipo":"texto","obligatorio":true,"foto":"aero_ubicacion_interior","guia":{"paso":"sala_tecnica","orden":100}},{"clave":"aero_hueco_ancho_cm","seccion":"C","etiqueta":"Hueco unidad interior: ancho (cm)","tipo":"numero","obligatorio":true,"nota":"Evita que el equipo no quepa","guia":{"paso":"sala_tecnica","orden":110}},{"clave":"aero_hueco_alto_cm","seccion":"C","etiqueta":"Hueco unidad interior: alto (cm)","tipo":"numero","obligatorio":true,"guia":{"paso":"sala_tecnica","orden":120}},{"clave":"aero_hueco_fondo_cm","seccion":"C","etiqueta":"Hueco unidad interior: fondo (cm)","tipo":"numero","obligatorio":true,"guia":{"paso":"sala_tecnica","orden":130}},{"clave":"aero_ubicacion_exterior","seccion":"C","etiqueta":"Ubicación unidad exterior","tipo":"texto","obligatorio":true,"foto":"aero_ubicacion_exterior","guia":{"paso":"exterior","orden":60}},{"clave":"aero_ue_apoyo","seccion":"C","etiqueta":"¿Sobre qué apoya la unidad exterior?","tipo":"opciones","opciones":["terreno_permeable","pavimento_sin_lamina","pavimento_sobre_lamina","mural","sin_declarar"],"obligatorio":true,"guia":{"paso":"exterior","orden":70}},{"clave":"aero_dist_vecino_m","seccion":"C","etiqueta":"Distancia ud. exterior a ventana/vivienda de vecino (m)","tipo":"numero","obligatorio":false,"nota":"Ordenanzas de ruido","guia":{"paso":"exterior","orden":80}},{"clave":"aero_acceso_equipo","seccion":"C","etiqueta":"¿Acceso suficiente para entrar el equipo?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"exterior","orden":120}},{"clave":"aero_acceso_desc","seccion":"C","etiqueta":"Describir el problema de acceso","tipo":"texto","obligatorio":false,"condicion":{"campo":"aero_acceso_equipo","valor":"no"}},{"clave":"aero_emisor_deseado","seccion":"C","etiqueta":"Emisor deseado","tipo":"opciones","opciones":["radiadores_existentes","suelo_radiante","fancoils","mixto"],"obligatorio":true,"guia":{"paso":"estancias","orden":60}},{"clave":"aero_refrigeracion","seccion":"C","etiqueta":"¿Quiere refrigeración?","ayuda":"Si quiere frío en verano, marca en cada estancia si lleva fan coil. Se suma a cualquier emisor de calefacción (también al suelo radiante).","tipo":"opciones","opciones":["si","no"],"obligatorio":false,"guia":{"paso":"estancias","orden":62}},{"clave":"aero_obs_nueva","seccion":"C","etiqueta":"Observaciones instalación nueva","tipo":"texto","obligatorio":false,"guia":{"paso":"sala_tecnica","orden":220}},{"clave":"aero_instalacion_previa","seccion":"D","etiqueta":"¿Hay instalación de calefacción previa?","tipo":"opciones","opciones":["si","no"],"obligatorio":true,"guia":{"paso":"sala_tecnica","orden":10}},{"clave":"aero_generador_actual","seccion":"D","etiqueta":"Generador de calor actual","tipo":"opciones","opciones":["caldera_gas","caldera_gasoil","caldera_electrica","estufa","otro"],"obligatorio":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"foto":"aero_generador","guia":{"paso":"sala_tecnica","orden":20}},{"clave":"aero_caldera_tipo","seccion":"D","etiqueta":"Tipo de caldera","ayuda":"Sólo si es caldera de gas o gasoil. La de condensación lleva salida de humos de plástico y un tubo de desagüe de condensados; decide el rendimiento con el que se calcula la factura de hoy.","tipo":"opciones","opciones":["estanca","condensacion","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"guia":{"paso":"sala_tecnica","orden":25}},{"clave":"aero_emisores_actuales","seccion":"D","etiqueta":"Emisores actuales de la vivienda","ayuda":"Una sola respuesta para toda la vivienda. Sólo si es «mixto» se indica el emisor de cada estancia (2026-09-27, dictamen de ingeniero-aerotermia).","tipo":"opciones","opciones":["ninguno","radiadores","suelo_radiante","fancoil","mixto","electrico_split"],"obligatorio":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"guia":{"paso":"sala_tecnica","orden":30}},{"clave":"aero_sr_ex_regulacion","seccion":"D","etiqueta":"¿Cómo se regula hoy el suelo radiante?","tipo":"opciones","opciones":["zonas_centralita_reutilizable","zonas_centralita_no_reutilizable","termostato_unico","no_sabe"],"obligatorio":false,"opcional":true,"ayuda":"La centralita sirve sólo si cumple las cinco: 1) funciona y tiene una salida por zona para todos los cabezales; 2) los cabezales son de su tensión (230 V o 24 V); 3) tiene salida de demanda o de bomba; 4) los termostatos son compatibles con ella; 5) no depende de la caldera que se retira. Si falla una, «no sirve». Si no se puede comprobar, «No lo sé».","condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"_nota":"Formularios §13.2, dictamen regulacion-sr-existente 2026-10-14, adenda D-2. Sólo con suelo radiante EXISTENTE (emisores actuales suelo radiante, o mixto con alguna estancia que lo tenga); operadores `o` y `tabla` como `aero_suelo_debajo`. Sin preselección (§9); `no_sabe` es el defecto (sin respuesta = no_sabe) y deja el presupuesto como hoy. Consumidor: `visita.srExistenteRegulacion` (visita-desde-medicion.cjs); la regla del motor es otro encargo. 2026-10-14 (Formularios §14.2): `opcional: true` —se muestra con la condición y nunca se exige—. Hasta hoy, ⚪ en la spec y en el portal pero exigido por el servidor al enviar la presencial (convención `obligatorio:false` + `condicion` = exigido cuando aplica).","guia":{"paso":"sala_tecnica","orden":31}},{"clave":"aero_sr_ex_circuitos","seccion":"D","etiqueta":"Circuitos del colector de suelo radiante, por planta","ayuda":"Una fila por colector (uno por planta). Cuenta los circuitos que salen del colector, conectados aunque no se usen; lo que no se usa, a observaciones.","tipo":"tabla","obligatorio":false,"condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"min":1,"columnas":[{"clave":"planta","etiqueta":"Planta (0 = baja)","tipo":"numero","obligatorio":true},{"clave":"circuitos","etiqueta":"Nº de circuitos","tipo":"numero","obligatorio":true}],"_nota":"Formularios §14.2 (2026-10-14): subbloque «Suelo radiante existente», con la condición de `aero_sr_ex_regulacion` (§13.2). Campo B2 del dictamen `docs/dictamen-sr-existente-limitador-y-visita-2026-09-19.md` §2.2. Sin preselección (§9). Consumidor: `input.visita` (visita-desde-medicion.cjs). Material, paso, mezcladora y el total de circuitos llegan al sello `srExistente` del motor (B2, que ya los leía desde el 19-sep); NO MUEVEN DINERO: las reglas que los usarían son otro dictamen. Sustituirá la estimación de 1 circuito cada 18 m² (`M2_POR_CIRCUITO_SR`).","guia":{"paso":"sala_tecnica","orden":32}},{"clave":"aero_sr_ex_material","seccion":"D","etiqueta":"Material del tubo del suelo radiante","ayuda":"Se lee impreso en el tubo junto al colector («EVOH», «barrera O2», DIN 4726). Sin barrera antioxígeno el oxígeno entra por la pared del tubo y ataca el intercambiador de la bomba nueva. Si no se ve, «No se ve».","tipo":"opciones","opciones":["pert_con_barrera","pex_con_barrera","pex_sin_barrera","polibutileno","multicapa","desconocido"],"obligatorio":false,"condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"_nota":"Formularios §14.2 (2026-10-14): subbloque «Suelo radiante existente», con la condición de `aero_sr_ex_regulacion` (§13.2). Campo B2 del dictamen `docs/dictamen-sr-existente-limitador-y-visita-2026-09-19.md` §2.2. Sin preselección (§9). Consumidor: `input.visita` (visita-desde-medicion.cjs). Material, paso, mezcladora y el total de circuitos llegan al sello `srExistente` del motor (B2, que ya los leía desde el 19-sep); NO MUEVEN DINERO: las reglas que los usarían son otro dictamen. B2 #1: el de más riesgo (magnetita, separación hidráulica).","guia":{"paso":"sala_tecnica","orden":33}},{"clave":"aero_sr_ex_paso_cm","seccion":"D","etiqueta":"Paso del tubo (separación entre tubos)","tipo":"opciones","opciones":["10","15","20","25_o_mas","desconocido"],"obligatorio":false,"opcional":true,"condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"_nota":"Formularios §14.2 (2026-10-14): subbloque «Suelo radiante existente», con la condición de `aero_sr_ex_regulacion` (§13.2). Campo B2 del dictamen `docs/dictamen-sr-existente-limitador-y-visita-2026-09-19.md` §2.2. Sin preselección (§9). Consumidor: `input.visita` (visita-desde-medicion.cjs). Material, paso, mezcladora y el total de circuitos llegan al sello `srExistente` del motor (B2, que ya los leía desde el 19-sep); NO MUEVEN DINERO: las reglas que los usarían son otro dictamen. B2 #2: decide la temperatura de impulsión real (el 1,05 del suelo existente). Opcional.","guia":{"paso":"sala_tecnica","orden":34}},{"clave":"aero_sr_ex_mezcladora","seccion":"D","etiqueta":"Mezcladora actual del suelo radiante","tipo":"opciones","opciones":["termostatica","motorizada","no_hay","desconocido"],"obligatorio":false,"opcional":true,"condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"_nota":"Formularios §14.2 (2026-10-14): subbloque «Suelo radiante existente», con la condición de `aero_sr_ex_regulacion` (§13.2). Campo B2 del dictamen `docs/dictamen-sr-existente-limitador-y-visita-2026-09-19.md` §2.2. Sin preselección (§9). Consumidor: `input.visita` (visita-desde-medicion.cjs). Material, paso, mezcladora y el total de circuitos llegan al sello `srExistente` del motor (B2, que ya los leía desde el 19-sep); NO MUEVEN DINERO: las reglas que los usarían son otro dictamen. B2 #5: decide si el grupo de mezcla se reutiliza. Opcional.","guia":{"paso":"sala_tecnica","orden":35}},{"clave":"aero_sr_ex_estado_colector","seccion":"D","etiqueta":"Estado del colector y los caudalímetros","tipo":"opciones","opciones":["bien","fugas_o_atascos","no_sabe"],"obligatorio":false,"opcional":true,"condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"_nota":"Formularios §14.2 (2026-10-14): subbloque «Suelo radiante existente», con la condición de `aero_sr_ex_regulacion` (§13.2). Campo B2 del dictamen `docs/dictamen-sr-existente-limitador-y-visita-2026-09-19.md` §2.2. Sin preselección (§9). Consumidor: `input.visita` (visita-desde-medicion.cjs). Material, paso, mezcladora y el total de circuitos llegan al sello `srExistente` del motor (B2, que ya los leía desde el 19-sep); NO MUEVEN DINERO: las reglas que los usarían son otro dictamen. Campo propuesto por ingeniero-aerotermia el 14-oct SIN dictamen previo de motor: informativo (el lavado ya se compra siempre con suelo existente). Opcional.","guia":{"paso":"sala_tecnica","orden":36}},{"clave":"aero_sr_ex_calienta_bien","seccion":"D","etiqueta":"Con el sistema actual, ¿el suelo radiante calienta bien todas las estancias?","ayuda":"Pregúntaselo al cliente: con la caldera o el sistema de hoy, ¿todas las habitaciones se calientan bien en invierno? Marca «No» si alguna se queda fría y «No lo sé» si no lo tiene claro.","tipo":"opciones","opciones":["si","no","no_sabe"],"obligatorio":false,"opcional":true,"condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"_nota":"Formularios §23 (2026-12-01): subbloque «Suelo radiante existente» (§14.2), con su misma condición. Dictamen docs/dictamen-sr-existente-calentaba-bien-2026-12-01.md (D-SRP-1 = a+b+c, D-SRP-2: virtual con declaradoPor; la presencial confirma o desmiente). Consumidor: input.visita.srExistenteCalientaBien (visita-desde-medicion.cjs y la virtual de app.html), con srExistenteCalientaBienDeclaradoPor. EL MOTOR LO LEE: con «si» WARN_SR_EMISION_INSUFICIENTE del suelo existente no bloquea; con «no» bloquea igual que antes. No mueve la carga ni la máquina (SRP-5). Sin preselección (§9). Opcional.","guia":{"paso":"sala_tecnica","orden":37}},{"clave":"aero_montantes_num","seccion":"D","etiqueta":"Nº de montantes","tipo":"numero","obligatorio":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"guia":{"paso":"sala_tecnica","orden":40}},{"clave":"aero_troncos_red_conservada","seccion":"D","etiqueta":"¿Cuántas idas de calefacción salen del generador actual hacia los emisores?","ayuda":"Cuenta los tubos de IDA que salen de la caldera (o de su colector) antes de repartirse. En una caldera mural es 1. No cuentes los montantes.","tipo":"numero","obligatorio":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"guia":{"paso":"sala_tecnica","orden":45}},{"clave":"aero_red_conservada_material","seccion":"D","etiqueta":"Material del tronco/montantes que se conservan","tipo":"opciones","opciones":["hierro_acero","cobre","multicapa_pex","otro","desconocido"],"obligatorio":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"guia":{"paso":"sala_tecnica","orden":50}},{"clave":"aero_red_conservada_diam_hierro","seccion":"D","etiqueta":"Diámetro del TRONCO a la salida del generador (el tubo más grueso). Si hay duda entre dos, el menor.","tipo":"opciones","opciones":["1/2","3/4","1","1_1/4","desconocido"],"obligatorio":false,"condicion":{"campo":"aero_red_conservada_material","valor":"hierro_acero"}},{"clave":"aero_red_conservada_diam_cobre","seccion":"D","etiqueta":"Diámetro exterior del TRONCO (mm). Si hay duda entre dos, el menor.","tipo":"opciones","opciones":["12","15","18","22","28","35","desconocido"],"obligatorio":false,"condicion":{"campo":"aero_red_conservada_material","valor":"cobre"}},{"clave":"aero_red_conservada_diam_multicapa","seccion":"D","etiqueta":"Diámetro exterior del TRONCO (mm). Si hay duda entre dos, el menor.","tipo":"opciones","opciones":["16","20","26","32","40","desconocido"],"obligatorio":false,"condicion":{"campo":"aero_red_conservada_material","valor":"multicapa_pex"}},{"clave":"aero_cabezales_termostaticos","seccion":"D","etiqueta":"¿Los radiadores tienen cabezales termostáticos?","ayuda":"Decide si se conservan o se compran, y si cada radiador puede limitar su estancia.","tipo":"opciones","opciones":["si","no","no_sabe"],"obligatorio":false,"condicion":{"campo":"aero_emisores_actuales","valor":"radiadores","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"radiador"}}},"guia":{"paso":"sala_tecnica","orden":75},"_nota":"Formularios §14.1 (2026-10-14): sólo con radiadores EXISTENTES —emisores actuales «radiadores», o «mixto» con alguna estancia de emisor actual «radiador»—. Antes colgaba sólo de la instalación previa y una vivienda con suelo radiante tenía que declarar radiadores inexistentes para poder enviar. Misma forma de condición que `aero_sr_ex_regulacion`, con el otro valor."},{"clave":"aero_gasoil_deposito","seccion":"D","etiqueta":"¿Depósito de gasoil?","tipo":"opciones","opciones":["si","no"],"obligatorio":false,"condicion":{"campo":"aero_generador_actual","valor":"caldera_gasoil"}},{"clave":"aero_gasoil_estado","seccion":"D","etiqueta":"Estado del depósito","tipo":"opciones","opciones":["lleno","vacio"],"obligatorio":false,"condicion":{"campo":"aero_gasoil_deposito","valor":"si"}},{"clave":"aero_gasoil_retirada","seccion":"D","etiqueta":"¿Requiere retirada/neutralización?","tipo":"opciones","opciones":["si","no"],"obligatorio":false,"condicion":{"campo":"aero_gasoil_deposito","valor":"si"}},{"clave":"aero_tipo_radiadores","seccion":"D","etiqueta":"Tipo de radiadores","tipo":"opciones","opciones":["aluminio","hierro","chapa","acero","otros"],"obligatorio":false,"condicion":{"campo":"aero_emisores_actuales","valor":"radiadores","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"radiador"}}},"guia":{"paso":"estancias","orden":91},"_nota":"Formularios §14.1 (2026-10-14): sólo con radiadores EXISTENTES —emisores actuales «radiadores», o «mixto» con alguna estancia de emisor actual «radiador»—. Antes colgaba sólo de la instalación previa y una vivienda con suelo radiante tenía que declarar radiadores inexistentes para poder enviar. Misma forma de condición que `aero_sr_ex_regulacion`, con el otro valor."},{"clave":"aero_mono_bitubo","seccion":"D","etiqueta":"Monotubo / bitubo","tipo":"opciones","opciones":["monotubo","bitubo"],"obligatorio":false,"condicion":{"campo":"aero_emisores_actuales","valor":"radiadores","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"radiador"}}},"guia":{"paso":"sala_tecnica","orden":60},"_nota":"Formularios §14.1 (2026-10-14): sólo con radiadores EXISTENTES —emisores actuales «radiadores», o «mixto» con alguna estancia de emisor actual «radiador»—. Antes colgaba sólo de la instalación previa y una vivienda con suelo radiante tenía que declarar radiadores inexistentes para poder enviar. Misma forma de condición que `aero_sr_ex_regulacion`, con el otro valor."},{"clave":"aero_radiadores","seccion":"D","etiqueta":"Radiadores por estancia","tipo":"tabla","obligatorio":false,"condicion":{"campo":"aero_emisores_actuales","valor":"radiadores","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"radiador"}}},"min":1,"columnas":[{"clave":"estancia","etiqueta":"Estancia","tipo":"texto","obligatorio":true,"sugerencias":"aero_estancias.nombre"},{"clave":"altura_cm","etiqueta":"Altura (cm)","tipo":"numero","obligatorio":true},{"clave":"elementos","etiqueta":"Nº elementos","tipo":"numero","obligatorio":true}],"guia":{"paso":"estancias","orden":92},"_nota":"Formularios §14.1 (2026-10-14): sólo con radiadores EXISTENTES —emisores actuales «radiadores», o «mixto» con alguna estancia de emisor actual «radiador»—. Antes colgaba sólo de la instalación previa y una vivienda con suelo radiante tenía que declarar radiadores inexistentes para poder enviar. Misma forma de condición que `aero_sr_ex_regulacion`, con el otro valor."},{"clave":"aero_obs_existente","seccion":"D","etiqueta":"Observaciones instalación existente","tipo":"texto","obligatorio":false,"guia":{"paso":"sala_tecnica","orden":90}},{"clave":"viabilidad","seccion":"cierre","etiqueta":"Viabilidad de la instalación","tipo":"opciones","opciones":["verde","ambar","rojo"],"obligatorio":true,"guia":{"paso":"cierre","orden":10}},{"clave":"viabilidad_motivo","seccion":"cierre","etiqueta":"Motivo y trabajos adicionales necesarios","tipo":"texto","obligatorio":false,"condicion":{"campo":"viabilidad","valor_distinto":"verde"},"guia":{"paso":"cierre","orden":20}},{"clave":"observaciones","seccion":"cierre","etiqueta":"Observaciones","tipo":"texto","obligatorio":false,"guia":{"paso":"cierre","orden":30}},{"clave":"aero_estancias","seccion":"A","etiqueta":"Estancias de la vivienda","ayuda":"Una fila por estancia. Sale del plano del cliente si lo hay, y se puede corregir. Alimenta el plano del CRM sin teclearlo dos veces.","tipo":"tabla","obligatorio":false,"min":0,"columnas":[{"clave":"nombre","etiqueta":"Estancia","tipo":"texto","obligatorio":true},{"clave":"planta","etiqueta":"Planta (0 = baja)","tipo":"numero"},{"clave":"m2","etiqueta":"m²","tipo":"numero","obligatorio":true},{"clave":"emisor_actual","etiqueta":"Emisor actual","tipo":"opciones","condicion":{"campo":"aero_emisores_actuales","valor":"mixto"},"opciones":["radiador","suelo_radiante","fancoil","ninguno"]},{"clave":"emisor_nuevo","etiqueta":"Emisor que quiere","tipo":"opciones","condicion":{"campo":"aero_emisor_deseado","valor":"mixto"},"opciones":["conservar","suelo_radiante","radiador_baja_temp","fan_coil","conductos","toallero"]},{"clave":"refri_fancoil","etiqueta":"Fan coil para frío","tipo":"opciones","condicion":{"campo":"aero_refrigeracion","valor":"si"},"opciones":["si","no"]},{"clave":"contacto","etiqueta":"Encima o debajo","tipo":"opciones","opciones":["normal","encima_exterior","debajo_exterior"],"_nota":"Formularios §21.3 (F3-C2, 9-nov-2026): `normal` por defecto; `encima_exterior` = encima hay tejado o terraza (ático parcial, estancia bajo terraza); `debajo_exterior` = debajo hay garaje, local o aire exterior (voladizo), que el motor trata como suelo al aire. Consumidor: `estancias[].contacto` del motor de aerotermia (`05b-carga-en12831.js`)."}],"guia":{"paso":"estancias","orden":90}}],"fotos":[{"slot":"aero_cuadro_electrico","etiqueta":"Cuadro eléctrico general (abierto)","obligatoria":true,"guia":{"paso":"cuadro","orden":15}},{"slot":"aero_ubicacion_interior","etiqueta":"Ubicación prevista unidad interior","obligatoria":true,"guia":{"paso":"sala_tecnica","orden":105}},{"slot":"aero_cubierta_aislante","etiqueta":"Foto del aislante, o de la factura o el proyecto donde figura","obligatoria":false,"condicion":{"campo":"aero_cubierta_aislada","valor":"si"},"_nota":"Formularios §21.7 (F3-C1c-3, 9-nov-2026). Exigida con `aero_cubierta_aislada` = `si`, y solo en la presencial: una medición virtual se envía sin nada obligatorio (Portal Decidir no bloquea por fotos en la virtual) y la foto queda pendiente para la visita. Es lo que acredita la respuesta.","guia":{"paso":"exterior","orden":17}},{"slot":"aero_fachada_aislante","etiqueta":"Foto del aislante de la fachada o del papel donde figura (factura o proyecto)","obligatoria":false,"condicion":{"campo":"aero_fachada_aislante_cm","no_vacio":true},"_nota":"Formularios §16.3 (fila 25, foto), ENV-5. Exigida cuando hay grosor de la fachada (`no_vacio`, que entienden las cuatro gemelas, candado ENV5-G), y solo en la presencial: en la virtual se ve y nunca bloquea. Es lo que acredita el grosor.","guia":{"paso":"exterior","orden":25}},{"slot":"aero_ubicacion_exterior","etiqueta":"Ubicación prevista unidad exterior","obligatoria":true,"guia":{"paso":"exterior","orden":65}},{"slot":"aero_generador","etiqueta":"Generador actual + placa de características","obligatoria":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"guia":{"paso":"sala_tecnica","orden":25}},{"slot":"aero_radiadores_foto","etiqueta":"Radiadores tipo (una representativa)","obligatoria":false,"condicion":{"campo":"aero_emisores_actuales","valor":"radiadores","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"radiador"}}},"guia":{"paso":"estancias","orden":85}},{"slot":"aero_sr_ex_colector_foto","etiqueta":"Colector del suelo radiante (armario abierto)","obligatoria":false,"condicion":{"campo":"aero_emisores_actuales","valor":"suelo_radiante","o":{"campo":"aero_emisores_actuales","valor":"mixto","y":{"tabla":"aero_estancias","columna":"emisor_actual","valor":"suelo_radiante"}}},"guia":{"paso":"sala_tecnica","orden":37}},{"slot":"aero_trazado","etiqueta":"Trazado previsto línea frigorífica/hidráulica","obligatoria":true,"guia":{"paso":"exterior","orden":115}},{"slot":"aero_fachada","etiqueta":"Fachada de la vivienda (PRL)","obligatoria":true,"guia":{"paso":"exterior","orden":5}},{"slot":"aero_esquema_actual","etiqueta":"Esquema instalación y control actual (croquis)","obligatoria":false,"condicion":{"campo":"aero_instalacion_previa","valor":"si"},"guia":{"paso":"sala_tecnica","orden":95}},{"slot":"plano_cliente_1","etiqueta":"Plano de la vivienda (el que envíe el cliente)","obligatoria":false,"guia":{"paso":"estancias","orden":110}},{"slot":"plano_cliente_2","etiqueta":"Plano de la vivienda — planta 2","obligatoria":false,"guia":{"paso":"estancias","orden":120}},{"slot":"plano_cliente_3","etiqueta":"Plano de la vivienda — planta 3","obligatoria":false,"guia":{"paso":"estancias","orden":130}},{"slot":"aero_ubicacion_aerotermo","etiqueta":"Ubicación prevista del aerotermo","obligatoria":false,"condicion":{"campo":"aero_acs_modo","valor":"aerotermo"},"guia":{"paso":"sala_tecnica","orden":168}}],"reglas":[{"id":"monotubo_radiadores","si":{"campo":"aero_mono_bitubo","valor":"monotubo","y":{"campo":"aero_emisor_deseado","valor":"radiadores_existentes"}},"exige":{"campo":"viabilidad","valor_distinto":"verde"},"mensaje":"Red monotubo con radiadores existentes: la emisión cae a lo largo del anillo y a 45 °C los últimos radiadores no calientan. Requiere caldera híbrida o sustitución de emisores."},{"id":"desague_sin_solucion","si":{"campo":"aero_desague_ue","valor":"no_hay"},"exige":{"campo":"aero_desague_solucion","no_vacio":true},"mensaje":"Sin desagüe: hay que declarar la solución (bomba de condensados y recorrido, o reubicación). Es la causa de sobrecoste más frecuente."},{"id":"acceso_insuficiente","si":{"campo":"aero_acceso_equipo","valor":"no"},"exige":{"campo":"viabilidad","valor_distinto":"verde"},"mensaje":"Acceso insuficiente para entrar el equipo: prever medios auxiliares. No es una instalación verde mientras no esté resuelto."},{"id":"gasoil_retirada","si":{"campo":"aero_gasoil_retirada","valor":"si"},"exige":{"campo":"viabilidad","valor_distinto":"verde"},"mensaje":"Retirada/neutralización de depósito de gasoil por gestor autorizado: coste y trámite que ningún catálogo recoge."},{"id":"ventana_hierro_triple","si":{"campo":"aero_carpinteria","valor":"hierro","y":{"campo":"aero_vidrio","valor":"triple"}},"exige":{"campo":"aero_vidrio","valor_distinto":"triple"},"mensaje":"Carpintería de hierro con vidrio triple: esa ventana no existe. Revisa la carpintería o el vidrio."},{"id":"ventana_al_simple_triple","si":{"campo":"aero_carpinteria","valor":"al_simple","y":{"campo":"aero_vidrio","valor":"triple"}},"exige":{"campo":"aero_vidrio","valor_distinto":"triple"},"mensaje":"Aluminio sin rotura de puente térmico con vidrio triple: esa ventana no existe. Revisa la carpintería o el vidrio."},{"id":"ventana_pvc_simple","si":{"campo":"aero_carpinteria","valor":"pvc","y":{"campo":"aero_vidrio","valor":"simple"}},"exige":{"campo":"aero_vidrio","valor_distinto":"simple"},"mensaje":"PVC con vidrio simple: esa ventana no existe. Revisa la carpintería o el vidrio."}],"guia":{"pasos":[{"id":"inicio","orden":0,"titulo":"Quién rellena","icono":"👤"},{"id":"exterior","orden":10,"titulo":"Fuera: fachada y unidad exterior","icono":"🏠"},{"id":"cuadro","orden":20,"titulo":"El cuadro eléctrico","icono":"⚡"},{"id":"sala_tecnica","orden":30,"titulo":"Donde está y donde irá el equipo","icono":"🔧"},{"id":"estancias","orden":50,"titulo":"El recorrido por la casa","icono":"🚪"},{"id":"cierre","orden":90,"titulo":"Cierre","icono":"✅"}]}}};
-  var VERSION_FORMULARIO = "f-fdb630b48d";
+  var VERSION_FORMULARIO = "f-9d3155c03f";
 
   function marcarComunes(campos) {
   var out = [];
@@ -3202,6 +3202,554 @@ function validarEnvio(spec, datos, slotsSubidos, previo, confirmaciones) {
   };
 })();
 </script>
+<!-- U3 (3-dic-2026): lo que el plano BASE dice de la vivienda, traducido a la virtual
+     (scripts/medicion/plano-virtual.cjs, función pura; la misma que usa el servidor en lineasOficiales).
+     La hornean build-medicion-workflow.cjs y build-formulario-offline.cjs. Abierto a pelo queda vacío. -->
+<script>/*
+ * plano-virtual.cjs — lo que el plano BASE dice de la vivienda, traducido a la medición VIRTUAL (U3, 3-dic-2026).
+ *
+ * Dictamen: docs/dictamen-plano-alimenta-virtual-2026-11-30.md (§2, §3.1-§3.4, §7 PV-1...PV-3 y PV-7, §8 fila U3).
+ * Especificación que manda: Formularios-Visita-Tecnica-v2 §22 (vault).
+ *
+ * FUNCIÓN PURA (regla del usuario del 3-dic: «construir pensando en API»): entra JSON, sale JSON. Sin DOM, sin
+ * estado global, sin reloj (la fecha de la copia la pasa quien llama). La pueden exponer una API, el portal, el
+ * formulario sin conexión y el servidor sin reescribirla.
+ *
+ * Una sola verdad de las FILAS DE ESTANCIAS: la usan el prerrelleno de la virtual (U4) y la línea «🏠 Plano base»
+ * del previo de la presencial (lineasOficiales de code-portal-decidir.js). PV-7 lo sella.
+ *
+ * Se hornea TAL CUAL en tres sitios, así que va en ES5, sin comillas invertidas, sin comentarios de línea y sin
+ * dobles llaves: portal.html (build-medicion-workflow.cjs, hueco PLANO_VIRTUAL_JS), el Code node «Portal
+ * Decidir» (el mismo builder, delante de code-portal-decidir.js) y el formulario sin conexión
+ * (build-formulario-offline.cjs). En Node, module.exports.
+ *
+ * ---------- CONTRATO (schema 1) ----------
+ * Entrada: «plano» = r.plano de med_contexto (0083). Solo se lee «plano.vivienda», que es SIEMPRE el plano base:
+ *   { version, updated_at, estado, fuente, origen, tipologia, estancias:[{id, nombre, tipo, m2, planta}] }
+ * Nunca «plano.estancias» (puede ser el del presupuesto de referencia) para escribir.
+ *
+ *   planoVirtualTraducir(plano) -> {
+ *     schema: 1,
+ *     condicion: { vivienda: bool, tipo: bool, motivo: null|'sin_base'|'borrador'|'fuente_no_cliente' },
+ *     version: number|null,
+ *     campos: {                              solo las claves traducibles
+ *       aero_estancias: [{nombre, planta, m2}],      estancias computables, orden del plano
+ *       aero_m2_climatizar: entero 10..2000,         suma de las computables
+ *       aero_plantas: [{m2}],                        una fila por planta con computables, de abajo arriba
+ *       aero_tipo_vivienda: 'piso'|'duplex'|'adosada' de la tipología (unifamiliar1/2 y '' no dan nada)
+ *     }
+ *   }
+ *   planoVirtualCondicion(vivienda) -> { vivienda, tipo, motivo }
+ *   planoVirtualFilasEstancias(estancias) -> [{nombre, planta, m2}]     la fila común (PV-7)
+ *   planoVirtualM2(estancias) -> entero | null
+ *   planoVirtualPlantas(estancias) -> [{m2}]
+ *   planoVirtualTipo(tipologia) -> string | null
+ *   planoVirtualTipoVivienda(vivienda) -> { campo: 'aero_tipo_vivienda', codigo, valor, tipologia }    (U5, §3.4)
+ *       codigo: 'traducido' | 'sin_base' | 'borrador' | 'sin_tipologia' | 'unifamiliar_sin_tipo' | 'tipologia_desconocida'
+ *       valor: el enum de la medición solo con 'traducido'; null en el resto (no se rellena)
+ *   planoVirtualTraducir(...).avisos -> [{ campo, codigo, severidad: 'info', tipologia, texto }]   lo que el plano
+ *       declara pero no se traduce (unifamiliar sin decir aislada o pareada, tipología desconocida). La vista lo pinta
+ *       o no; la decisión no depende de él.
+ *   planoVirtualNormal(campo, valor) -> string | null       forma canónica para comparar (null = vacío)
+ *   planoVirtualIgual(campo, a, b) -> bool
+ *   planoVirtualInstantanea(campo, valor, version, copiado) -> marca «<campo>_plano»
+ *       estancias y plantas: { filas, version, copiado }; el resto: { valor, version, copiado }
+ *   planoVirtualOrigen(campo, marca, actual) -> 'plano' | 'cliente' | null (null = sin marca)
+ *   planoVirtualSigue(campo, guardado, actuales) -> bool     ¿se puede escribir? (vacío o sigue siendo lo del
+ *       plano; carpintería y vidrio se miran JUNTOS)
+ *   planoVirtualMarcas(marcas, datos) -> { '<campo>_plano': marca, '<campo>_origen': origen }
+ *   PLANO_VIRTUAL_CAMPOS, PLANO_VIRTUAL_GRUPOS, PLANO_VIRTUAL_FUENTES_CLIENTE, PLANO_VIRTUAL_TIPOLOGIA
+ *
+ * U4 (3-dic-2026, §1, §3.1 y §4; PV-4 y PV-5): lo que hace la virtual al abrirse y la presencial que nace de ella.
+ *   planoVirtualPrerrelleno(plano, guardado, actuales, copiado) -> { schema, condicion, version, escribir, marcas,
+ *       plano, bloqueos, avisos }    solo los campos de PLANO_VIRTUAL_ESCRIBE (estancias, m², plantas y, desde U5,
+ *       el tipo de vivienda)
+ *   planoVirtualPista(campo, valorPlano, marca, actual, bloqueo) -> { campo, codigo, texto } | null
+ *   planoVirtualRadiadoresHuerfanos(estanciasHoy, filasPlano, radiadores) -> [nombres]
+ *   planoVirtualConservar(filasPlano, estanciasHoy) -> filas con las columnas del asesor (por nombre y planta)
+ *   planoVirtualEsMarca(clave) -> bool              «<campo>_plano» / «<campo>_origen» no son líneas del previo
+ *   planoVirtualPrevioOrigen(formulario, campos) -> { campo: 'plano' } | null     el origen de las líneas
+ *   planoVirtualPrevioExento(clave, origen) -> bool  solo «aero_estancias» con origen «plano» no se confirma
+ *   planoVirtualOcultaPrevio(campo, esVirtual, pista, origen) -> bool   en la virtual, la línea 🏠 del previo no se
+ *       pinta si el campo ya lleva la pista del plano (disenador-web-otia, 3-dic)
+ *   PLANO_VIRTUAL_ESCRIBE, PLANO_VIRTUAL_EXENTO
+ *
+ * Las ventanas («aero_huecos») siguen con su comparación por orientación del portal (hueOrigen): están en
+ * PLANO_VIRTUAL_CAMPOS porque la presencial las trata igual (§4), no porque se comparen aquí. Carpintería y vidrio
+ * (§3.5) solo tienen aquí la comparación y el grupo: su traducción espera al dictamen del certificador.
+ */
+(function (root) {
+  'use strict';
+
+  var PLANO_VIRTUAL_SCHEMA = 1;
+  /* §2.1: los tres modos del compositor con datos del cliente. Plantilla, Catastro, copia o sin fuente: no. */
+  var PLANO_VIRTUAL_FUENTES_CLIENTE = { m2_cliente: 1, paredes_cliente: 1, plano_cliente: 1 };
+  /* §3.4: la tipología declarada por la Oficina Técnica. Unifamiliar de una o dos plantas no dice si es aislada,
+     pareada o bajo con jardín, y elegir una cambia la fachada expuesta del certificado: no da nada. */
+  var PLANO_VIRTUAL_TIPOLOGIA = { piso: 'piso', atico: 'piso', duplex: 'duplex', adosado: 'adosada' };
+  var PLANO_VIRTUAL_M2_MIN = 10, PLANO_VIRTUAL_M2_MAX = 2000;
+  /* §4: los campos que la virtual puede tomar del plano (la presencial los recibe con origen «plano»). */
+  var PLANO_VIRTUAL_CAMPOS = ['aero_huecos', 'aero_estancias', 'aero_m2_climatizar', 'aero_plantas',
+    'aero_tipo_vivienda', 'aero_carpinteria', 'aero_vidrio'];
+  /* §3.5: se escriben o se respetan juntos (un par mezclado puede ser una combinación que nadie dijo). */
+  var PLANO_VIRTUAL_GRUPOS = {
+    aero_carpinteria: ['aero_carpinteria', 'aero_vidrio'],
+    aero_vidrio: ['aero_carpinteria', 'aero_vidrio']
+  };
+  var PV_TABLAS = { aero_estancias: 1, aero_plantas: 1 };
+
+  function pvTiene(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+  function pvTexto(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  /* Número de un campo o de una celda: coma o punto; vacío = NaN. */
+  function pvNum(v) {
+    if (v === null || v === undefined) return NaN;
+    if (typeof v === 'number') return v;
+    var s = pvTexto(v).replace(',', '.');
+    return s === '' ? NaN : Number(s);
+  }
+  function pvDecima(n) { return Math.round(n * 10) / 10; }
+  /* Planta del plano: entero desde 0 (0 = baja); sin dato, la baja. */
+  function pvPlanta(v) { var p = parseInt(v, 10); return p >= 0 ? p : 0; }
+
+  /* §3: estancia computable = tipo distinto de terraza, sin «terraza» en el nombre (red para planos viejos),
+     con nombre y m2 > 0. Trastero y lavadero sí cuentan. */
+  function planoVirtualComputable(e) {
+    if (!e || typeof e !== 'object') return false;
+    var n = pvTexto(e.nombre);
+    if (!n || String(e.tipo || '') === 'terraza' || /terraza/i.test(n)) return false;
+    return pvNum(e.m2) > 0;
+  }
+
+  /* §3.1: la fila de «aero_estancias», la misma para la virtual y para la línea 🏠 de la presencial. */
+  function planoVirtualFilasEstancias(estancias) {
+    var src = Array.isArray(estancias) ? estancias : [], out = [];
+    for (var i = 0; i < src.length; i++) {
+      var e = src[i];
+      if (!planoVirtualComputable(e)) continue;
+      out.push({ nombre: pvTexto(e.nombre), planta: pvPlanta(e.planta), m2: pvDecima(pvNum(e.m2)) });
+    }
+    return out;
+  }
+
+  /* §3.2: suma de las computables (los m2 del plano, sin redondear fila a fila), redondeada a entero; fuera de
+     10-2000, nada. Acepta las estancias del plano o las filas de planoVirtualFilasEstancias. */
+  function planoVirtualM2(estancias) {
+    var s = 0, n = 0, f = Array.isArray(estancias) ? estancias : [];
+    for (var i = 0; i < f.length; i++) { if (planoVirtualComputable(f[i])) { s += pvNum(f[i].m2); n++; } }
+    if (!n) return null;
+    var m = Math.round(s);
+    return (m >= PLANO_VIRTUAL_M2_MIN && m <= PLANO_VIRTUAL_M2_MAX) ? m : null;
+  }
+
+  /* §3.3: una fila por planta con estancias computables, de abajo arriba. La columna «Nº planta» la numera
+     la tabla (1..n): no se escribe. Acepta las estancias del plano o las filas. */
+  function planoVirtualPlantas(estancias) {
+    var f = Array.isArray(estancias) ? estancias : [], suma = {}, pls = [], i;
+    for (i = 0; i < f.length; i++) {
+      if (!planoVirtualComputable(f[i])) continue;
+      var p = pvPlanta(f[i].planta);
+      if (!pvTiene(suma, String(p))) { suma[String(p)] = 0; pls.push(p); }
+      suma[String(p)] += pvNum(f[i].m2) || 0;
+    }
+    pls.sort(function (a, b) { return a - b; });
+    var out = [];
+    for (i = 0; i < pls.length; i++) out.push({ m2: pvDecima(suma[String(pls[i])]) });
+    return out;
+  }
+
+  /* §3.4 */
+  function planoVirtualTipo(tipologia) {
+    var t = pvTexto(tipologia);
+    return pvTiene(PLANO_VIRTUAL_TIPOLOGIA, t) ? PLANO_VIRTUAL_TIPOLOGIA[t] : null;
+  }
+
+  /* U5 (§3.4): el tipo de vivienda que da el plano BASE, con el porqué como código estable. Solo pide el base
+     «listo» (la tipología es una declaración de la Oficina Técnica aunque las estancias sean plantilla, así que
+     aquí sí vale fuente «tipologia»). Nunca lee «tipoVivienda» del plano: lo infiere el compositor por el número
+     de plantas y un chalé de una planta saldría «piso». */
+  var PV_TIPO_UNIFAMILIAR = { unifamiliar1: 1, unifamiliar2: 1 };
+  function planoVirtualTipoVivienda(vivienda) {
+    var v = (vivienda && typeof vivienda === 'object') ? vivienda : null;
+    var tip = v ? pvTexto(v.tipologia) : '';
+    var out = { campo: 'aero_tipo_vivienda', codigo: 'traducido', valor: null, tipologia: tip || null };
+    if (!v) { out.codigo = 'sin_base'; return out; }
+    if (v.estado !== 'listo') { out.codigo = 'borrador'; return out; }
+    if (!tip) { out.codigo = 'sin_tipologia'; return out; }
+    if (pvTiene(PV_TIPO_UNIFAMILIAR, tip)) { out.codigo = 'unifamiliar_sin_tipo'; return out; }
+    var t = planoVirtualTipo(tip);
+    if (!t) { out.codigo = 'tipologia_desconocida'; return out; }
+    out.valor = t;
+    return out;
+  }
+  /* Los avisos del tipo: el plano declara algo que no se traduce. Informativos (no frenan nada). */
+  var PV_TIPO_AVISO = {
+    unifamiliar_sin_tipo: 'El plano dice unifamiliar, pero no si es aislada, pareada o bajo con jardín. Elige el tipo con el cliente.',
+    tipologia_desconocida: 'El tipo de vivienda del plano no se reconoce. Elige el tipo con el cliente.'
+  };
+  function pvAvisoTipo(r) {
+    if (!pvTiene(PV_TIPO_AVISO, r.codigo)) return null;
+    return { campo: r.campo, codigo: r.codigo, severidad: 'info', tipologia: r.tipologia, texto: PV_TIPO_AVISO[r.codigo] };
+  }
+
+  /* §2.1 y §3.4: estancias, m2 y plantas piden base listo Y datos del cliente; el tipo, solo base listo. */
+  function planoVirtualCondicion(vivienda) {
+    var v = (vivienda && typeof vivienda === 'object') ? vivienda : null;
+    var listo = !!v && v.estado === 'listo';
+    var deCliente = listo && pvTiene(PLANO_VIRTUAL_FUENTES_CLIENTE, String(v.fuente || ''));
+    var motivo = !v ? 'sin_base' : (!listo ? 'borrador' : (!deCliente ? 'fuente_no_cliente' : null));
+    return { vivienda: deCliente, tipo: listo, motivo: motivo };
+  }
+
+  function planoVirtualTraducir(plano) {
+    var viv = (plano && typeof plano === 'object' && plano.vivienda && typeof plano.vivienda === 'object') ? plano.vivienda : null;
+    var cond = planoVirtualCondicion(viv);
+    var campos = {};
+    if (cond.vivienda) {
+      var filas = planoVirtualFilasEstancias(viv.estancias);
+      if (filas.length) {
+        campos.aero_estancias = filas;
+        var m2 = planoVirtualM2(viv.estancias);
+        if (m2 !== null) campos.aero_m2_climatizar = m2;
+        campos.aero_plantas = planoVirtualPlantas(viv.estancias);
+      }
+    }
+    var avisos = [];
+    if (cond.tipo) {
+      var rt = planoVirtualTipoVivienda(viv);
+      if (rt.valor) campos.aero_tipo_vivienda = rt.valor;
+      var at = pvAvisoTipo(rt);
+      if (at) avisos.push(at);
+    }
+    var ver = viv && viv.version != null && !isNaN(Number(viv.version)) ? Number(viv.version) : null;
+    return { schema: PLANO_VIRTUAL_SCHEMA, condicion: cond, version: ver, campos: campos, avisos: avisos };
+  }
+
+  /* ---------- comparación y marca ---------- */
+
+  /* Forma canónica de un valor para decir si «sigue siendo lo del plano». null = vacío.
+     · aero_estancias: multiconjunto «nombre|planta|m2» (m2 a 0,1). Emisores fuera. Filas sin nombre ni m2,
+       ignoradas. Se ordena: los nombres pueden repetirse, no es un mapa.
+     · aero_plantas: los m2 fila a fila (0,1), en su orden; filas sin m2, ignoradas.
+     · aero_m2_climatizar: el entero.
+     · el resto (enums): la cadena. */
+  function planoVirtualNormal(campo, valor) {
+    var i, out = [];
+    if (campo === 'aero_estancias') {
+      var est = Array.isArray(valor) ? valor : [];
+      for (i = 0; i < est.length; i++) {
+        var e = est[i] || {}, n = pvTexto(e.nombre), m = pvNum(e.m2);
+        if (!n && isNaN(m)) continue;
+        out.push(n + '|' + pvPlanta(e.planta) + '|' + (isNaN(m) ? '' : pvDecima(m)));
+      }
+      out.sort();
+      return out.length ? out.join('\n') : null;
+    }
+    if (campo === 'aero_plantas') {
+      var pl = Array.isArray(valor) ? valor : [];
+      for (i = 0; i < pl.length; i++) {
+        var mp = pvNum(pl[i] && pl[i].m2);
+        if (isNaN(mp)) continue;
+        out.push(String(pvDecima(mp)));
+      }
+      return out.length ? out.join('|') : null;
+    }
+    if (campo === 'aero_m2_climatizar') {
+      var x = pvNum(valor);
+      return isNaN(x) ? null : String(Math.round(x));
+    }
+    var s = pvTexto(valor);
+    return s === '' ? null : s;
+  }
+
+  function planoVirtualIgual(campo, a, b) {
+    return planoVirtualNormal(campo, a) === planoVirtualNormal(campo, b);
+  }
+
+  /* La marca «<campo>_plano». «copiado» lo pone quien llama (ISO): la función no lee el reloj. */
+  function planoVirtualInstantanea(campo, valor, version, copiado) {
+    var m = { version: version == null ? null : version, copiado: copiado || null };
+    if (pvTiene(PV_TABLAS, campo)) {
+      var f = Array.isArray(valor) ? valor : [], filas = [];
+      for (var i = 0; i < f.length; i++) {
+        var c = {};
+        for (var k in f[i]) if (pvTiene(f[i], k)) c[k] = f[i][k];
+        filas.push(c);
+      }
+      m.filas = filas;
+    } else {
+      m.valor = valor;
+    }
+    return m;
+  }
+  function pvValorDeMarca(campo, marca) {
+    if (!marca || typeof marca !== 'object') return undefined;
+    return pvTiene(PV_TABLAS, campo) ? marca.filas : marca.valor;
+  }
+
+  /* 'plano' mientras el valor sea el de la instantánea; 'cliente' en cuanto difiere (volver al valor lo
+     devuelve a 'plano'); null si no hay instantánea (el campo no vino del plano: no se marca). */
+  function planoVirtualOrigen(campo, marca, actual) {
+    var mv = pvValorDeMarca(campo, marca);
+    if (mv === undefined) return null;
+    var a = planoVirtualNormal(campo, mv);
+    if (a === null) return null;
+    return a === planoVirtualNormal(campo, actual) ? 'plano' : 'cliente';
+  }
+
+  /* ¿Se puede escribir el campo con lo que dice el plano hoy? Sí si está vacío y sin marca, o si sigue siendo
+     lo del plano. Con marca y valor cambiado, o con valor y sin marca, no. Carpintería y vidrio, juntos.
+     «guardado» y «actuales» son mapas clave -> valor del formulario (pueden ser el mismo objeto). */
+  function planoVirtualSigue(campo, guardado, actuales) {
+    var grupo = pvTiene(PLANO_VIRTUAL_GRUPOS, campo) ? PLANO_VIRTUAL_GRUPOS[campo] : [campo];
+    for (var i = 0; i < grupo.length; i++) {
+      var c = grupo[i];
+      var marca = guardado ? guardado[c + '_plano'] : null;
+      var act = actuales ? actuales[c] : undefined;
+      var o = planoVirtualOrigen(c, marca, act);
+      if (o === 'cliente') return false;
+      if (o === null && planoVirtualNormal(c, act) !== null) return false;
+    }
+    return true;
+  }
+
+  /* Las marcas que viajan en formulario_json al guardar: por cada campo con instantánea, ella y su origen,
+     recalculado con el valor de hoy. Devuelve un objeto nuevo; no toca «datos». */
+  function planoVirtualMarcas(marcas, datos) {
+    var out = {};
+    if (!marcas || typeof marcas !== 'object') return out;
+    for (var c in marcas) {
+      if (!pvTiene(marcas, c) || !marcas[c]) continue;
+      var o = planoVirtualOrigen(c, marcas[c], datos ? datos[c] : undefined);
+      if (o === null) continue;
+      out[c + '_plano'] = marcas[c];
+      out[c + '_origen'] = o;
+    }
+    return out;
+  }
+
+  /* ---------- U4: el prerrelleno de la virtual y la presencial que nace de ella ---------- */
+
+  /* Los campos que la virtual ESCRIBE hoy desde el plano: estancias, m² y plantas (U4) y el tipo de vivienda (U5,
+     §3.4). La carpintería y el vidrio (U6) entran aquí cuando se apliquen; hasta entonces solo los compara
+     planoVirtualSigue. */
+  var PLANO_VIRTUAL_ESCRIBE = ['aero_estancias', 'aero_m2_climatizar', 'aero_plantas', 'aero_tipo_vivienda'];
+  /* §4 y Formularios §22.4: la ÚNICA línea que el origen «plano» exime de confirmar en la presencial. Es opcional
+     y no se exige nunca. Las demás «del plano» (m², plantas, tipo, ventanas...) se confirman o se corrigen. */
+  var PLANO_VIRTUAL_EXENTO = { aero_estancias: 1 };
+  var PV_FILA_PLANO = { nombre: 1, planta: 1, m2: 1 };
+
+  function pvNombreClave(s) { return pvTexto(s).toLowerCase(); }
+  function pvCopia(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function pvCifra(n) { return String(n).replace('.', ','); }
+  function pvLista(arr) {
+    if (arr.length < 2) return arr.join('');
+    return arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1];
+  }
+
+  /* ¿Es la clave una marca («<campo>_plano» o «<campo>_origen») y no una línea? */
+  function planoVirtualEsMarca(clave) {
+    for (var i = 0; i < PLANO_VIRTUAL_CAMPOS.length; i++) {
+      var c = PLANO_VIRTUAL_CAMPOS[i];
+      if (clave === c + '_plano' || clave === c + '_origen') return true;
+    }
+    return false;
+  }
+
+  /* El origen de las líneas del previo de la presencial: «plano» para cada campo de PLANO_VIRTUAL_CAMPOS que la
+     virtual guardó con «<campo>_origen» = 'plano' y que viaja como línea (está en «campos»). null si ninguno. */
+  function planoVirtualPrevioOrigen(formulario, campos) {
+    var f = formulario || {}, out = null;
+    for (var i = 0; i < PLANO_VIRTUAL_CAMPOS.length; i++) {
+      var c = PLANO_VIRTUAL_CAMPOS[i];
+      if (f[c + '_origen'] !== 'plano' || !campos || !pvTiene(campos, c)) continue;
+      if (!out) out = {};
+      out[c] = 'plano';
+    }
+    return out;
+  }
+
+  /* ¿Exime el origen de confirmar la línea en la presencial? Solo las estancias del plano (§22.4). */
+  function planoVirtualPrevioExento(clave, origen) {
+    return origen === 'plano' && pvTiene(PLANO_VIRTUAL_EXENTO, clave);
+  }
+
+  /* §3.1: los radiadores que se quedarían sin su estancia si la tabla pasara a ser la del plano: los que apuntan a
+     una estancia de la tabla de hoy que el plano ya no tiene (sin distinguir mayúsculas). Uno escrito a mano que no
+     está en la tabla no se queda huérfano por reescribirla. */
+  function planoVirtualRadiadoresHuerfanos(estanciasHoy, filasPlano, radiadores) {
+    var hoy = {}, nuevo = {}, vistos = {}, out = [], i;
+    var a = Array.isArray(estanciasHoy) ? estanciasHoy : [], b = Array.isArray(filasPlano) ? filasPlano : [];
+    var r = Array.isArray(radiadores) ? radiadores : [];
+    for (i = 0; i < a.length; i++) { var na = pvNombreClave(a[i] && a[i].nombre); if (na) hoy[na] = 1; }
+    for (i = 0; i < b.length; i++) { var nb = pvNombreClave(b[i] && b[i].nombre); if (nb) nuevo[nb] = 1; }
+    for (i = 0; i < r.length; i++) {
+      var n = pvTexto(r[i] && r[i].estancia), k = n.toLowerCase();
+      if (!n || !pvTiene(hoy, k) || pvTiene(nuevo, k) || pvTiene(vistos, k)) continue;
+      vistos[k] = 1;
+      out.push(n);
+    }
+    return out;
+  }
+
+  /* §3.1: las filas del plano con lo que el asesor puso en cada fila de hoy (emisor actual, el que quiere, fan coil,
+     encima o debajo...), emparejando por nombre y planta. Con nombres repetidos se empareja en orden. */
+  function planoVirtualConservar(filasPlano, estanciasHoy) {
+    var hoy = Array.isArray(estanciasHoy) ? estanciasHoy : [], usada = [], out = [], i, j;
+    var f = Array.isArray(filasPlano) ? filasPlano : [];
+    for (i = 0; i < f.length; i++) {
+      var fila = { nombre: f[i].nombre, planta: f[i].planta, m2: f[i].m2 };
+      var clave = pvNombreClave(f[i].nombre) + '|' + pvPlanta(f[i].planta);
+      for (j = 0; j < hoy.length; j++) {
+        if (usada[j] || !hoy[j] || pvNombreClave(hoy[j].nombre) + '|' + pvPlanta(hoy[j].planta) !== clave) continue;
+        usada[j] = true;
+        for (var k in hoy[j]) {
+          if (!pvTiene(hoy[j], k) || pvTiene(PV_FILA_PLANO, k)) continue;
+          var v = hoy[j][k];
+          if (v === null || v === undefined || v === '') continue;
+          fila[k] = v;
+        }
+        break;
+      }
+      out.push(fila);
+    }
+    return out;
+  }
+
+  /* §1 y Formularios §22.1: lo que hace la virtual al abrirse, campo a campo (PLANO_VIRTUAL_ESCRIBE).
+     Entrada: «plano» (r.plano de med_contexto), «guardado» (el formulario_json guardado, con sus marcas),
+     «actuales» (los valores del formulario tras restaurar: los tres campos y «aero_radiadores») y «copiado» (la
+     fecha ISO que pone quien llama). Salida:
+       { schema, condicion, version,
+         escribir: { campo: valor }       lo que hay que poner en el formulario (solo si cambia algo)
+         marcas:   { campo: marca }       la instantánea vigente de cada campo: la nueva si se escribe, la guardada
+                                          si no (un plano que deja de cumplir no borra nada)
+         plano:    { campo: valor }       lo que dice hoy el plano, para la pista
+         bloqueos: { aero_estancias: { codigo: 'radiadores', estancias: [nombres] } },
+         avisos:   [ ... ]                los de planoVirtualTraducir (U5: el tipo que no se traduce) }  */
+  function planoVirtualPrerrelleno(plano, guardado, actuales, copiado) {
+    var t = planoVirtualTraducir(plano), g = guardado || {}, act = actuales || {};
+    var out = { schema: PLANO_VIRTUAL_SCHEMA, condicion: t.condicion, version: t.version,
+      escribir: {}, marcas: {}, plano: {}, bloqueos: {}, avisos: t.avisos };
+    for (var i = 0; i < PLANO_VIRTUAL_ESCRIBE.length; i++) {
+      var c = PLANO_VIRTUAL_ESCRIBE[i];
+      var mg = g[c + '_plano'];
+      if (mg && typeof mg === 'object') out.marcas[c] = mg;
+      if (!pvTiene(t.campos, c)) continue;
+      var pv = t.campos[c];
+      out.plano[c] = pvCopia(pv);
+      if (!planoVirtualSigue(c, g, act)) continue;
+      var valor = pvCopia(pv);
+      if (c === 'aero_estancias') {
+        var huerf = planoVirtualRadiadoresHuerfanos(act.aero_estancias, pv, act.aero_radiadores);
+        if (huerf.length) { out.bloqueos[c] = { codigo: 'radiadores', estancias: huerf }; continue; }
+        valor = planoVirtualConservar(pv, act.aero_estancias);
+      }
+      out.marcas[c] = planoVirtualInstantanea(c, pvCopia(pv), t.version, copiado);
+      if (!planoVirtualIgual(c, valor, act[c])) out.escribir[c] = valor;
+    }
+    return out;
+  }
+
+  /* U5: el tipo de vivienda en palabras, en minúscula porque va dentro de la frase («Del plano: dúplex.»). */
+  var PV_TIPO_TEXTO = { piso: 'piso', duplex: 'dúplex', adosada: 'adosada' };
+
+  /* Lo que dice el plano, en palabras («92 m²», «2 plantas (60 m² y 45,5 m²)», «5 estancias (Salón, ...)», «7 estancias (Salón, Cocina, Baño y otras 4)»). */
+  function planoVirtualDescribir(campo, valor) {
+    var i, t = [];
+    if (campo === 'aero_m2_climatizar') return pvCifra(valor) + ' m²';
+    if (campo === 'aero_plantas') {
+      var pl = Array.isArray(valor) ? valor : [];
+      for (i = 0; i < pl.length; i++) t.push(pvCifra(pl[i].m2) + ' m²');
+      return pl.length === 1 ? '1 planta de ' + t[0] : pl.length + ' plantas (' + pvLista(t) + ')';
+    }
+    if (campo === 'aero_estancias') {
+      var est = Array.isArray(valor) ? valor : [];
+      for (i = 0; i < est.length && i < 4; i++) t.push(pvTexto(est[i].nombre));
+      if (est.length > 5) { t = t.slice(0, 3); t.push('otras ' + String(est.length - 3)); }
+      else if (est.length === 5) t.push(pvTexto(est[4].nombre));
+      return (est.length === 1 ? '1 estancia (' : est.length + ' estancias (') + pvLista(t) + ')';
+    }
+    if (campo === 'aero_tipo_vivienda' && pvTiene(PV_TIPO_TEXTO, pvTexto(valor))) return PV_TIPO_TEXTO[pvTexto(valor)];
+    return pvTexto(valor);
+  }
+
+  /* La segunda frase de «Del plano: ...», en singular o en plural según lo copiado. */
+  function pvPistaConfirma(campo, valor) {
+    var n = Array.isArray(valor) ? valor.length : 1;
+    if (campo === 'aero_m2_climatizar') return 'Confírmalo con el cliente y cámbialo si te da otra cifra.';
+    if (campo === 'aero_estancias') return n === 1 ? 'Confírmala con el cliente y corrige lo que no cuadre.' : 'Confírmalas con el cliente y corrige lo que no cuadre.';
+    if (campo === 'aero_tipo_vivienda') return 'Confírmalo con el cliente y cámbialo si te dice otra cosa.';
+    if (campo === 'aero_plantas') return n === 1 ? 'Confírmala con el cliente y cámbiala si te dice otra cosa.' : 'Confírmalas con el cliente y cámbialas si te dice otra cosa.';
+    return 'Confírmalo con el cliente.';
+  }
+
+  /* La pista de la virtual bajo cada campo, como objeto estructurado que la vista solo pinta:
+     { campo, codigo, texto } o null (el plano no dice nada de este campo).
+       del_plano   el valor es el que copió el plano (marca «plano»)
+       coincide    el valor coincide con el plano sin haberlo copiado
+       radiadores  no se copió para no dejar radiadores sin su estancia
+       plano_dice  el asesor puso otra cosa: se enseña lo que dice el plano ahora */
+  function planoVirtualPista(campo, valorPlano, marca, actual, bloqueo) {
+    if (valorPlano === undefined || valorPlano === null) return null;
+    var d = planoVirtualDescribir(campo, valorPlano);
+    if (planoVirtualIgual(campo, valorPlano, actual)) {
+      if (planoVirtualOrigen(campo, marca, actual) === 'plano') {
+        return { campo: campo, codigo: 'del_plano', texto: 'Del plano: ' + d + '. ' + pvPistaConfirma(campo, valorPlano) };
+      }
+      return { campo: campo, codigo: 'coincide', texto: 'Coincide con el plano.' };
+    }
+    if (bloqueo && bloqueo.codigo === 'radiadores' && bloqueo.estancias && bloqueo.estancias.length) {
+      return { campo: campo, codigo: 'radiadores', texto: 'El plano dice ' + d + '. No se han copiado para no dejar sin estancia los radiadores apuntados en ' +
+        pvLista(bloqueo.estancias) + '. Corrige las estancias a mano.' };
+    }
+    return { campo: campo, codigo: 'plano_dice', texto: 'El plano dice ' + d + '.' };
+  }
+
+  /* ¿Se oculta la línea del previo de esta clave? (dictamen de disenador-web-otia, 3-dic-2026). Solo en la VIRTUAL,
+     solo la línea de origen «plano» (la 🏠 de las estancias) y solo si el campo ya lleva la pista del plano: la
+     repetiría, y su «Confirmar» copiaría el plano a ciegas, saltándose el freno de los radiadores y pisando lo que
+     corrigió el asesor. Las líneas del Catastro y del CEE siguen saliendo como contraste (§3.2). En la presencial,
+     nunca se oculta. */
+  function planoVirtualOcultaPrevio(campo, esVirtual, pista, origen) {
+    return !!esVirtual && origen === 'plano' && !!pista && typeof pista === 'object' && pista.campo === campo;
+  }
+
+  var api = {
+    PLANO_VIRTUAL_SCHEMA: PLANO_VIRTUAL_SCHEMA,
+    PLANO_VIRTUAL_CAMPOS: PLANO_VIRTUAL_CAMPOS,
+    PLANO_VIRTUAL_GRUPOS: PLANO_VIRTUAL_GRUPOS,
+    PLANO_VIRTUAL_FUENTES_CLIENTE: PLANO_VIRTUAL_FUENTES_CLIENTE,
+    PLANO_VIRTUAL_TIPOLOGIA: PLANO_VIRTUAL_TIPOLOGIA,
+    planoVirtualComputable: planoVirtualComputable,
+    planoVirtualFilasEstancias: planoVirtualFilasEstancias,
+    planoVirtualM2: planoVirtualM2,
+    planoVirtualPlantas: planoVirtualPlantas,
+    planoVirtualTipo: planoVirtualTipo,
+    planoVirtualTipoVivienda: planoVirtualTipoVivienda,
+    planoVirtualCondicion: planoVirtualCondicion,
+    planoVirtualTraducir: planoVirtualTraducir,
+    planoVirtualNormal: planoVirtualNormal,
+    planoVirtualIgual: planoVirtualIgual,
+    planoVirtualInstantanea: planoVirtualInstantanea,
+    planoVirtualOrigen: planoVirtualOrigen,
+    planoVirtualSigue: planoVirtualSigue,
+    planoVirtualMarcas: planoVirtualMarcas,
+    PLANO_VIRTUAL_ESCRIBE: PLANO_VIRTUAL_ESCRIBE,
+    PLANO_VIRTUAL_EXENTO: PLANO_VIRTUAL_EXENTO,
+    planoVirtualEsMarca: planoVirtualEsMarca,
+    planoVirtualPrevioOrigen: planoVirtualPrevioOrigen,
+    planoVirtualPrevioExento: planoVirtualPrevioExento,
+    planoVirtualRadiadoresHuerfanos: planoVirtualRadiadoresHuerfanos,
+    planoVirtualConservar: planoVirtualConservar,
+    planoVirtualPrerrelleno: planoVirtualPrerrelleno,
+    planoVirtualDescribir: planoVirtualDescribir,
+    planoVirtualPista: planoVirtualPista,
+    planoVirtualOcultaPrevio: planoVirtualOcultaPrevio
+  };
+  if (root) { for (var k in api) { if (api.hasOwnProperty(k)) root[k] = api[k]; } }
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
+})(typeof self !== 'undefined' ? self : (typeof globalThis !== 'undefined' ? globalThis : this));
+</script>
 <!-- ENV-5b: la regla de «Ya nuevas» (fichaYaNuevasCoherencia) es la del resolutor, no una copia: la hornean
      build-medicion-workflow.cjs y build-formulario-offline.cjs con scripts/medicion/ya-nuevas-portal.cjs.
      Abierto a pelo (maqueta) queda vacío y los avisos de coherencia no salen; el tope de la celda sí. -->
@@ -3679,6 +4227,8 @@ function fichaYaNuevasCoherencia(f) {
     /* 🏠 3c: la pista del plano sigue a la orientación de cada fila. */
     if (typeof huePlanoRefrescar === 'function') huePlanoRefrescar();
     if (typeof hueYaNuevasRefrescar === 'function') hueYaNuevasRefrescar();
+    /* U4: la pista del plano de estancias, m² y plantas sigue a lo que hay escrito (sólo en la virtual). */
+    if (typeof planoVivRefrescar === 'function') planoVivRefrescar();
   }
 
   /* Rango declarado en el propio campo (`data-min` y `data-max`; Formularios §21.7, el grosor del
@@ -4658,7 +5208,7 @@ function fichaYaNuevasCoherencia(f) {
     var t = [];
     if (c.ventanas) t.push(c.ventanas + (c.ventanas === 1 ? ' ventana' : ' ventanas'));
     if (c.balconeras) t.push(c.balconeras + (c.balconeras === 1 ? ' balconera' : ' balconeras'));
-    return 'Del plano: ' + t.join(' y ') + '. Confírmalo con el cliente y, si dice otra cifra, cámbiala.';
+    return 'Del plano: ' + t.join(' y ') + '. Confírmalo con el cliente y cámbialo si te da otra cifra.';
   }
   /* ▲ PRERRELLENO EN LA VIRTUAL */
   /* Lo que copia «He contado lo mismo» en la fila de esa orientación; null si el plano no lo sabe. */
@@ -4677,7 +5227,7 @@ function fichaYaNuevasCoherencia(f) {
     var t = [];
     if (c.ventanas) t.push(c.ventanas + (c.ventanas === 1 ? ' ventana' : ' ventanas'));
     if (c.balconeras) t.push(c.balconeras + (c.balconeras === 1 ? ' balconera' : ' balconeras'));
-    return 'El plano dice ' + t.join(' y ') + '; cuenta las que ves.';
+    return 'El plano dice ' + t.join(' y ') + '. Cuenta las que ves.';
   }
   /* ▲ PLANO-HUECOS */
 
@@ -4743,6 +5293,64 @@ function fichaYaNuevasCoherencia(f) {
     av.style.display = tx ? 'block' : 'none';
   }
   /* ▲ YA NUEVAS */
+
+  /* ▼ EL PLANO BASE ALIMENTA LA VIRTUAL (U4, 3-dic-2026; docs/dictamen-plano-alimenta-virtual-2026-11-30.md §1 y
+     §3.1-§3.3, Formularios §22.1). Estancias, m² y plantas nacen con lo que dice el plano base del cliente y su
+     marca, como las ventanas. La DECISIÓN (qué se escribe, qué marca viaja, qué pista sale) es de las funciones
+     puras de plano-virtual.cjs, horneadas en el hueco PLANO_VIRTUAL_JS: aquí solo se pinta y se guarda.
+     Solo en la virtual: la presencial sigue con pista y confirmación (D10). */
+  var PLANO_VIV = null;   /* sólo en la virtual: { plano, marcas, bloqueos } de planoVirtualPrerrelleno, o null */
+  function planoVivActuales(){
+    var out = {}, claves = PLANO_VIRTUAL_ESCRIBE.concat(['aero_radiadores']), i;
+    for (i = 0; i < claves.length; i++) out[claves[i]] = getValor(claves[i]);
+    return out;
+  }
+  function planoVivIniciar(plano, guardado){
+    PLANO_VIV = null;
+    if (!esVirtual() || typeof planoVirtualPrerrelleno !== 'function') return;
+    var d = planoVirtualPrerrelleno(plano, guardado || {}, planoVivActuales(), new Date().toISOString()), c;
+    for (c in d.escribir) if (Object.prototype.hasOwnProperty.call(d.escribir, c)) setValor(c, d.escribir[c]);
+    PLANO_VIV = { plano: d.plano, marcas: d.marcas, bloqueos: d.bloqueos };
+    planoVivRefrescar();
+  }
+  /* Las marcas viajan con cada lectura del formulario y se recalculan con el valor de hoy (como `hueMarcaEscribir`). */
+  function planoVivMarcaEscribir(datos){
+    if (!esVirtual() || !PLANO_VIV) return;
+    var m = planoVirtualMarcas(PLANO_VIV.marcas, datos), k;
+    for (k in m) if (Object.prototype.hasOwnProperty.call(m, k)) datos[k] = m[k];
+  }
+  /* La pista bajo cada campo: hermana del control, nunca dentro (M-SPEC-VALORES). Se repinta en cada `alCambiar`. */
+  function planoVivRefrescar(){
+    if (!PLANO_VIV) return;
+    var i;
+    for (i = 0; i < PLANO_VIRTUAL_ESCRIBE.length; i++){
+      var c = PLANO_VIRTUAL_ESCRIBE[i];
+      var el = document.querySelector('[data-clave="' + c + '"]');
+      var box = document.querySelector('.plano-viv[data-plano-viv="' + c + '"]');
+      var p = el ? planoVirtualPista(c, PLANO_VIV.plano[c], PLANO_VIV.marcas[c], getValor(c), PLANO_VIV.bloqueos[c]) : null;
+      if (!p){ if (box) box.parentNode.removeChild(box); continue; }
+      if (!box){
+        box = document.createElement('div');
+        box.className = 'hint plano-viv';
+        box.setAttribute('data-plano-viv', c);
+        box.setAttribute('role', 'status');
+        despuesDelCampo(el, box);
+      }
+      if (box.getAttribute('data-codigo') !== p.codigo || box.textContent !== p.texto){
+        box.setAttribute('data-codigo', p.codigo);
+        box.textContent = p.texto;
+      }
+    }
+  }
+  /* La línea del previo de esta clave, ¿se oculta? La regla es `planoVirtualOcultaPrevio`; aquí solo se le da la
+     pista del campo. Sin PLANO_VIV (presencial, maqueta) no se oculta nada. */
+  function planoVivOcultaPrevio(clave){
+    if (!PLANO_VIV || typeof planoVirtualOcultaPrevio !== 'function') return false;
+    var o = PREVIO && PREVIO.origen ? PREVIO.origen[clave] : null;
+    var p = planoVirtualPista(clave, PLANO_VIV.plano[clave], PLANO_VIV.marcas[clave], getValor(clave), PLANO_VIV.bloqueos[clave]);
+    return planoVirtualOcultaPrevio(clave, esVirtual(), p, o);
+  }
+  /* ▲ EL PLANO BASE ALIMENTA LA VIRTUAL */
 
   var HUE_MARCA = null;   /* sólo en la virtual: la instantánea del plano que viaja como `aero_huecos_plano`, o null */
   var HUE_PLANO = null;   /* lo que dice el plano de la casa (`portalHuecosDesdePlano`), o null */
@@ -4861,7 +5469,7 @@ function fichaYaNuevasCoherencia(f) {
     var tx = document.createElement('span');
     tx.className = 'hue-pl-tx';
     tx.textContent = igual ? '✓ Coincide con el plano' :
-      'El plano dice carpintería de ' + hueMinus(hueSegTexto('aero_carpinteria', pv.carpinteria)) + ' y vidrio ' + hueMinus(hueSegTexto('aero_vidrio', pv.vidrio)) + '; compruébalo.';
+      'El plano dice carpintería de ' + hueMinus(hueSegTexto('aero_carpinteria', pv.carpinteria)) + ' y vidrio ' + hueMinus(hueSegTexto('aero_vidrio', pv.vidrio)) + '. Compruébalo.';
     box.appendChild(tx);
     if (igual) return;
     var bt = document.createElement('button');
@@ -5347,10 +5955,10 @@ function fichaYaNuevasCoherencia(f) {
        (`sinConfirmarDe`) dice lo mismo. */
     if (SPEC && SPEC.campos && SPEC.campos.some(function(c){ return c.clave === clave && c.opcional; })) return false;
     /* La línea de las ESTANCIAS del plano no se exige en ninguna: `aero_estancias` es opcional y el
-       servidor tampoco la pide (sin esto el botón se apagaría por algo que el envío acepta). Las
-       VENTANAS que la virtual copió del plano (`aero_huecos` con origen «plano») sí: el instalador
-       las cuenta (dictamen del 30-nov-2026, condición b; `sinConfirmarDe` la exige igual). */
-    if (clave !== 'aero_huecos' && PREVIO.origen && PREVIO.origen[clave] === 'plano') return false;
+       servidor tampoco la pide (sin esto el botón se apagaría por algo que el envío acepta). Todo lo
+       demás que la virtual copió del plano (ventanas, m², plantas...) sí: el instalador lo confirma o lo
+       corrige (Formularios §22.4; `sinConfirmarDe` lo exige igual). La regla es `previoExentoPlano`. */
+    if (previoExentoPlano(clave)) return false;
     return true;
   }
 
@@ -5487,14 +6095,22 @@ function fichaYaNuevasCoherencia(f) {
     if (o === 'catastro') return '🏛️ Catastro: ' + v + (PREVIO_PISTA[clave] || '');
     if (o === 'cee') return '📄 CEE oficial: ' + v + ' · ¿sigue siendo así?';
     if (o === 'plano' && clave === 'aero_huecos') return '🏠 Ventanas del plano, sin contar en la virtual: ' + v + ' · cuéntalas tú';
-    if (o === 'plano') return '🏠 Plano base: ' + v + ' · ¿son éstas las estancias?';
+    if (o === 'plano' && clave === 'aero_estancias') return '🏠 Plano base: ' + v + ' · ¿son estas las estancias?';
+    if (o === 'plano') return '🏠 Del plano, sin preguntar en la virtual: ' + v + ' · confírmalo';
     return '🟣 Medición virtual: ' + v;
   }
   /* En una VIRTUAL, las líneas oficiales se pueden confirmar pero no impiden enviar: la virtual
      se envía siempre (VC-4) y el servidor no las exige. En una presencial cuentan como el año. */
   function previoOficial(clave){
     var o = PREVIO && PREVIO.origen && PREVIO.origen[clave];
-    return o === 'catastro' || o === 'cee' || (o === 'plano' && clave !== 'aero_huecos');
+    return o === 'catastro' || o === 'cee' || previoExentoPlano(clave);
+  }
+  /* La exención por origen «plano» es SOLO de las estancias (Formularios §22.4, U4): la regla vive en
+     `planoVirtualPrevioExento` (plano-virtual.cjs, horneada aquí y en el formulario sin conexión). Sin ella
+     horneada (maqueta), no exime nada: el servidor exige igual. */
+  function previoExentoPlano(clave){
+    var o = PREVIO && PREVIO.origen ? PREVIO.origen[clave] : null;
+    return typeof planoVirtualPrevioExento === 'function' && planoVirtualPrevioExento(clave, o);
   }
 
   function pintarPrevio(){
@@ -5506,6 +6122,8 @@ function fichaYaNuevasCoherencia(f) {
       var el = document.querySelector('[data-clave="' + c.clave + '"]');
       if (!el) continue;
       if (document.querySelector('.previo[data-previo="' + c.clave + '"]')) continue;
+      /* U4: en la virtual, la línea 🏠 no se pinta si el campo ya lleva la pista del plano (planoVivOcultaPrevio). */
+      if (planoVivOcultaPrevio(c.clave)) continue;
 
       /* HERMANO del control, nunca dentro: `M-SPEC-VALORES` parsea el bloque
          que sigue a `data-clave="X"` para comparar los enums botón a botón, y
@@ -5894,6 +6512,7 @@ function fichaYaNuevasCoherencia(f) {
     }
     /* La marca de las ventanas del plano (sólo en la virtual): viaja con el formulario y se
        recalcula en cada lectura, así que cambiar una cifra la pasa a «cliente» sin más. */
+    if (typeof planoVivMarcaEscribir === 'function') planoVivMarcaEscribir(datos);
     if (typeof hueMarcaEscribir === 'function') hueMarcaEscribir(datos);
     return datos;
   }
@@ -6660,7 +7279,12 @@ function fichaYaNuevasCoherencia(f) {
       try { repintarPartidas(res.json.partidas_adicionales_json || null); } catch (ePar) { PARTIDAS_CARGADAS = false; }
       /* Los chips van DESPUÉS de restaurar y de la guía: se cuelgan como
          hermanos de cada control, y el control tiene que estar ya en su paso.
-         Pintar no rellena nada — sólo `confirmarPrevio` escribe. */
+         Pintar no rellena nada — sólo `confirmarPrevio` escribe.
+         U4: el prerrelleno del plano va ANTES de pintar el previo: `pintarPrevio` necesita PLANO_VIV para no
+         repetir en la virtual la línea 🏠 de un campo que ya lleva la pista del plano. */
+      if (String(tipo) !== 'fotovoltaica') {
+        try { planoVivIniciar(res.json.plano || null, res.json.formulario || null); } catch (ePlv) {}
+      }
       pintarPrevio();
       pintarPendientes();
       reclasificarPrevios();
